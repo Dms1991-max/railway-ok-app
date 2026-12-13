@@ -1,13 +1,1 @@
-{
-  "name": "railway-ok-app",
-  "version": "1.0.0",
-  "private": true,
-  "description": "A minimal compliant Node.js web app for Railway",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js"
-  },
-  "engines": {
-    "node": ">=18"
-  }
-}
+{"description":"A small Chinese toolbox web page deployed on Railway","engines":{"node":">=18"},"main":"server.js","name":"railway-ok-app","private":true,"scripts":{"start":"node server.js"},"version":"1.1.0"}
