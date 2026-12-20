@@ -3,6 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const loveTestPage = fs.readFileSync(path.join(__dirname, 'love-test.html'), 'utf8');
+const innerTestPage = fs.readFileSync(path.join(__dirname, 'inner-test.html'), 'utf8');
+const animalTestPage = fs.readFileSync(path.join(__dirname, 'animal-test.html'), 'utf8');
 
 const port = Number(process.env.PORT) || 8080;
 
@@ -209,6 +211,18 @@ const server = http.createServer((req, res) => {
   if (path === '/love-test' || path === '/love-test/') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(loveTestPage);
+    return;
+  }
+
+  if (path === '/inner-test' || path === '/inner-test/') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(innerTestPage);
+    return;
+  }
+
+  if (path === '/animal-test' || path === '/animal-test/') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(animalTestPage);
     return;
   }
 

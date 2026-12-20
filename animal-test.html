@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>动物颜测试 · 你是哪一种动物颜</title>
+<meta name="description" content="24道题，不用传照片，测测你的长相气质是哪一种动物颜。趣味测试，仅供娱乐参考。">
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root{
+    --bg:#16101d; --bg2:#201631; --card:#241a38; --card2:#2d2047;
+    --ink:#fdf6ee; --muted:#c9b8d9; --faint:#9a86b5;
+    --pink:#ff5c8a; --pink2:#ff8fab; --gold:#ffc46b; --line:#3d2c5c;
+  }
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(120% 60% at 50% 0%,#33204f 0%,var(--bg) 60%);color:var(--ink);min-height:100vh;}
+  main{max-width:480px;margin:0 auto;padding:20px 18px 56px;}
+  .badge{display:inline-block;border:1px solid var(--line);color:var(--pink2);border-radius:999px;
+    padding:5px 12px;font-size:12px;letter-spacing:.14em;}
+  h1{font-size:34px;line-height:1.25;margin:16px 0 10px;}
+  h1 .hl{color:var(--pink);}
+  .sub{color:var(--muted);line-height:1.75;font-size:15px;margin:0 0 18px;}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+  .meta span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;color:var(--muted);}
+  .meta b{color:var(--ink);}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:700;
+    background:linear-gradient(135deg,var(--pink),#ff7a59);color:#fff;cursor:pointer;
+    box-shadow:0 10px 26px rgba(255,92,138,.35);}
+  .btn:active{transform:scale(.985);}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);box-shadow:none;font-weight:500;}
+  .fine{color:var(--faint);font-size:12px;line-height:1.7;text-align:center;margin-top:16px;}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 6px;}
+  .types div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-size:14px;}
+  .types small{display:block;color:var(--faint);margin-top:3px;font-size:12px;line-height:1.5;}
+  /* quiz */
+  .bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0 6px;}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:99px;transition:width .3s;}
+  .qmeta{display:flex;justify-content:space-between;color:var(--faint);font-size:13px;margin-bottom:14px;}
+  .q{font-size:21px;line-height:1.55;font-weight:700;margin:6px 0 20px;min-height:66px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);
+    color:var(--ink);border-radius:15px;padding:16px 15px;font-size:16px;line-height:1.5;margin-bottom:11px;cursor:pointer;font-family:inherit;}
+  .opt:active,.opt.sel{border-color:var(--pink);background:#38204a;}
+  .opt .k{display:inline-flex;width:24px;height:24px;border-radius:8px;background:var(--card2);color:var(--pink2);
+    align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-right:10px;vertical-align:-6px;}
+  .back{background:none;border:0;color:var(--faint);font-size:14px;padding:10px 2px;cursor:pointer;font-family:inherit;}
+  /* result */
+  .shot{background:linear-gradient(160deg,#3a1f57,#221236 70%);border:1.5px solid #553a7d;border-radius:24px;
+    padding:26px 22px 22px;text-align:center;position:relative;overflow:hidden;}
+  .shot:before{content:"";position:absolute;inset:-40% -20% auto;height:220px;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(255,92,138,.38),transparent 70%);}
+  .shot>*{position:relative;}
+  .shot .tag{color:var(--pink2);font-size:12px;letter-spacing:.3em;}
+  .score{font-size:92px;font-weight:900;line-height:1.05;margin:8px 0 0;
+    background:linear-gradient(180deg,#fff,#ffb3c8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .score small{font-size:20px;-webkit-text-fill-color:var(--faint);}
+  .level{display:inline-block;background:rgba(255,92,138,.18);border:1px solid var(--pink);color:#ffd3df;
+    border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;margin:6px 0 12px;}
+  .typename{font-size:31px;font-weight:900;margin:2px 0 8px;}
+  .quote{color:var(--gold);font-size:16px;line-height:1.65;margin:0 6px;}
+  .shotfoot{margin-top:16px;padding-top:13px;border-top:1px dashed #553a7d;color:var(--faint);font-size:12px;line-height:1.7;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;margin-top:15px;}
+  .card h2{font-size:17px;margin:0 0 13px;}
+  .card h2 .no{color:var(--pink);margin-right:7px;}
+  .card p{color:#eadff5;line-height:1.85;font-size:15px;margin:0 0 10px;}
+  .card p:last-child{margin-bottom:0;}
+  .dim{margin-bottom:14px;}
+  .dim:last-child{margin-bottom:2px;}
+  .dim .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;}
+  .dim .row b{font-size:15px;}
+  .dim .row span{color:var(--pink2);font-weight:800;}
+  .track{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;}
+  .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b388ff,var(--pink));}
+  .dim small{display:block;color:var(--faint);font-size:12px;margin-top:5px;line-height:1.6;}
+  ul.act{margin:0;padding:0;list-style:none;}
+  ul.act li{color:#eadff5;line-height:1.75;font-size:15px;padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line);}
+  ul.act li:last-child{border-bottom:0;padding-bottom:2px;}
+  ul.act li:before{content:"✓";position:absolute;left:2px;top:10px;width:20px;height:20px;border-radius:7px;
+    background:rgba(255,92,138,.18);color:var(--pink2);font-size:12px;font-weight:900;text-align:center;line-height:20px;}
+  .gap{height:14px;}
+  [hidden]{display:none!important;}
+</style>
+</head>
+<body>
+<main>
+  <!-- 开始页 -->
+  <section id="start">
+    <span class="badge">动 物 颜 测 试</span>
+    <h1>你是哪一种<br><span class="hl">动物颜</span>？</h1>
+    <p class="sub">24 题测出你的长相气质：是软糯的布偶猫，还是眼尾带钩的赤狐？不用传照片，凭你对自己五官和气质的了解选就行。</p>
+    <div class="meta">
+      <span><b>24</b> 道题</span><span>约 <b>2</b> 分钟</span><span><b>6</b> 个维度</span><span><b>8</b> 种类型</span><span>不用传照片</span>
+    </div>
+    <div class="types" id="typeGrid"></div>
+    <div class="gap"></div>
+    <button class="btn" id="startBtn">开始测试</button>
+    <p class="fine">这是问卷自评，不是照片分析，也不做人脸识别。<br>趣味测试，仅供娱乐参考。长相没有高低，只有气质不同。</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="qmeta"><span id="qno"></span><span id="qdim"></span></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn">← 上一题</button>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="result" hidden>
+    <div class="shot">
+      <div class="tag">我 的 动 物 颜 匹 配 度</div>
+      <div class="score"><span id="rScore">0</span><small> %</small></div>
+      <div><span class="level" id="rLevel"></span></div>
+      <div class="typename" id="rType"></div>
+      <p class="quote" id="rQuote"></p>
+      <div class="shotfoot">截图发给朋友看看，问一句：像不像我？<br>动物颜测试 · 趣味测试，仅供娱乐参考</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">01</span>六个维度，你的气质长在哪</h2>
+      <div id="dims"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">02</span>画像解读</h2>
+      <div id="rProfile"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">03</span>适合你的妆容思路</h2>
+      <ul class="act" id="rMakeup"></ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">04</span>适合你的发型思路</h2>
+      <ul class="act" id="rHair"></ul>
+    </div>
+
+    <div class="gap"></div>
+    <button class="btn ghost" id="againBtn">再测一次</button>
+    <p class="fine">本测试为问卷自评，不是照片分析，结果不代表任何专业判断。<br>趣味测试，仅供娱乐参考。妆容发型都是通用思路，舒服好看最重要。</p>
+  </section>
+</main>
+
+<script>
+// 维度：0眼神锋芒 1轮廓圆润 2亲和温度 3清冷疏离 4灵动跳脱 5气场压感
+const DIMS = [
+  {name:"眼神锋芒", desc:"眼尾、眉骨和目光里的锐气有多少"},
+  {name:"轮廓圆润", desc:"脸型线条和五官量感有多柔和"},
+  {name:"亲和温度", desc:"陌生人第一眼觉得你好不好接近"},
+  {name:"清冷疏离", desc:"不说话时自带的距离感和冷感"},
+  {name:"灵动跳脱", desc:"表情和眼神活不活、藏不藏得住事"},
+  {name:"气场压感", desc:"往那一站，存在感能拉到几格"},
+];
+// 每题4选项，分值0-3（该维度由弱到强），选项顺序已打散
+const Q = [
+ // 眼神锋芒
+ {d:0,q:"你的眼睛形状，自己看更接近哪种？",o:[["杏眼，眼尾不挑也不垂",1],["圆眼，眼尾平平的",0],["细长眼，眼尾明显上挑",3],["眼尾微微上扬，有点小钩子",2]]},
+ {d:0,q:"不笑的时候，你的眼神给人什么感觉？",o:[["软软的，没什么攻击性",0],["一眼扫过去，挺有压迫感",3],["平和，看着好相处",1],["有点疏离，别人不敢随便跟我开玩笑",2]]},
+ {d:0,q:"你的眉毛和眉骨更像哪种？",o:[["眉峰明显，眉形有棱角",2],["眉毛偏淡，线条平平的",0],["眉骨立体，眉形利落",3],["自然平眉，不抢眼",1]]},
+ {d:0,q:"拍照看镜头时，你的眼睛习惯是？",o:[["直视镜头，不躲不闪",3],["自然看镜头，表情放松",1],["笑起来眼睛弯成月牙",0],["微微眯眼或侧着看，有点故事感",2]]},
+ // 轮廓圆润
+ {d:1,q:"你的脸型轮廓更接近哪种？",o:[["脸颊有肉，线条柔和",2],["下颌线清晰，棱角分明",0],["圆脸，婴儿肥比较明显",3],["鹅蛋脸偏立体，线条干净",1]]},
+ {d:1,q:"你的下巴形状是？",o:[["钝圆的短下巴",3],["偏尖，但不算尖",1],["尖下巴，线条收得利落",0],["圆润的小下巴",2]]},
+ {d:1,q:"鼻子和嘴巴的量感，你觉得？",o:[["鼻梁挺，嘴唇偏薄",1],["五官小巧，整体圆钝",3],["五官立体，分明感强",0],["鼻头圆润，嘴唇饱满",2]]},
+ {d:1,q:"笑起来的时候，你的脸颊？",o:[["苹果肌明显，笑意全在脸上",2],["几乎没什么变化",0],["脸颊鼓鼓的，像塞了颗糖",3],["轻微隆起，不夸张",1]]},
+ // 亲和温度
+ {d:2,q:"陌生人对你的第一印象，常说你？",o:[["有点距离感，不太敢搭话",1],["一看就亲切，想跟你聊天",3],["不太好接近的样子",0],["挺好说话的",2]]},
+ {d:2,q:"你笑起来是什么感觉？",o:[["很少大笑，多半抿嘴笑",0],["笑容明亮，很有感染力",2],["微笑克制，淡淡的",1],["一笑眼睛嘴巴一起弯，别人也跟着笑",3]]},
+ {d:2,q:"刚认识的人，容易跟你聊到什么程度？",o:[["客客气气的，聊不深",1],["不太敢麻烦我",0],["很快就能掏心窝子",3],["愿意分享些小事",2]]},
+ {d:2,q:"合照里，你通常是哪个？",o:[["自然比耶，表情放松",2],["表情管理很冷静的那个",0],["表情最生动、最放得开的那个",3],["站在边上微笑的那个",1]]},
+ // 清冷疏离
+ {d:3,q:"不说话的时候，你的气质更像？",o:[["安安静静，有点距离感",2],["热热闹闹，自带笑意",0],["自带生人勿近的气息",3],["随和，混在人群里不突兀",1]]},
+ {d:3,q:"你的肤色和五官对比，给人的冷暖感？",o:[["暖暖的，看着亲切",0],["偏白净，清清爽爽",2],["中性，不冷也不暖",1],["冷感明显，对比强，清冷感拉满",3]]},
+ {d:3,q:"你偏爱的穿搭气质是？",o:[["简约黑白灰，干净利落",2],["暖色、毛茸茸的，看着就软",0],["冷色调加利落剪裁",3],["日常休闲，怎么舒服怎么来",1]]},
+ {d:3,q:"朋友形容你，更像哪种画面？",o:[["邻家朋友，日常又好亲近",1],["月亮或雪山，远看很好看",3],["小太阳，走到哪亮到哪",0],["林间小动物，安静又灵",2]]},
+ // 灵动跳脱
+ {d:4,q:"你的表情丰富程度？",o:[["表情很多，心事藏不住",2],["表情很少，喜怒不形于色",0],["眉毛眼睛全是戏",3],["偶尔挑个眉，点到为止",1]]},
+ {d:4,q:"你的眼神活泼程度？",o:[["眼神沉稳，不乱飘",0],["一看就机灵，鬼点子多",3],["偶尔灵动一下",1],["眼睛会说话，情绪全在眼里",2]]},
+ {d:4,q:"说话时你的小动作多吗？",o:[["手势和表情一起上",2],["安安静静坐着说",0],["停不下来，像小动物蹦跶",3],["偶尔比划一下",1]]},
+ {d:4,q:"别人说你的反应速度？",o:[["慢热稳重，想清楚再说",0],["反应快，接梗快",2],["不紧不慢，节奏自己的",1],["脑子转得飞快，眼睛先亮起来",3]]},
+ // 气场压感
+ {d:5,q:"你走进一个房间，存在感是？",o:[["容易被注意到",2],["容易被忽略，低调得很",0],["一进来，大家都会看一眼",3],["自然融入，不抢也不藏",1]]},
+ {d:5,q:"你的体态站姿，给人的感觉？",o:[["小巧可爱，没什么压迫感",0],["挺拔有范，站姿利落",2],["匀称自然，亲切随和",1],["往那一站就有气场",3]]},
+ {d:5,q:"拍照站 C 位这件事，你？",o:[["站中间不怯场",2],["能躲边上就躲边上",0],["随便站，站哪都行",1],["天生 C 位脸，站中间最顺眼",3]]},
+ {d:5,q:"你严肃起来的时候？",o:[["还是软软的，吓不到人",0],["一个眼神，全场安静",3],["有点认真，能镇住场面",1],["明显变严肃，气氛跟着变",2]]},
+];
+
+// 8种类型：proto 为六维原型向量[眼神锋芒,轮廓圆润,亲和温度,清冷疏离,灵动跳脱,气场压感]，0-100
+// 判定：算答题六维分与各原型向量的欧氏距离，距离最近者为结果类型；
+// 匹配度 = 98 - 距离×0.35，四舍五入后夹在 62-98 之间。
+const TYPES = [
+ {key:"ragdoll", name:"布偶猫系·云朵挂", proto:[25,90,85,20,45,30],
+  quote:"“脸是软的，心也是软的，谁见了都想rua一把。”",
+  profile:["你的长相气质主打一个软：轮廓圆润、五官量感柔和，眼睛没什么攻击性，不笑的时候也像在笑。别人第一眼看到你，先放下戒心，再想靠近——这是布偶猫系最占便宜的地方，亲和力不用演，脸上自带。","你给人的第一印象多半是“好相处、没脾气、想保护”。这种气质不抢镜，但很耐看，越相处越觉得舒服。合照里你不是最扎眼的那个，却是让人想多看两眼的那个。"],
+  makeup:["底妆走清透水润路线，保留脸颊的饱满感，别把脸修得太尖","腮红是你的本命：奶杏色、蜜桃色扫在苹果肌上，软感直接拉满","眼妆别画太利的眼线，卧蚕和下垂眼线更配你，睫毛根根分明就行"],
+  hair:["大波浪、云朵卷、空气刘海都跟你合拍，蓬松感就是氛围感","发色选奶茶棕、栗子色这类暖调，冷黑容易压住你的软","扎发可以留两缕碎发垂在脸侧，修饰轮廓又不显刻意"]},
+ {key:"shiba", name:"柴犬系·太阳挂", proto:[35,65,95,10,85,45],
+  quote:"“一笑起来，整个房间的温度都跟着涨两度。”",
+  profile:["你的气质是明亮的：轮廓不尖锐，笑起来眼睛嘴巴一起弯，表情生动得藏不住事。别人第一眼看到你，就觉得这人好亲近、好快乐，忍不住想跟你搭话——柴犬系的感染力，靠的不是五官多精致，是那股热乎劲儿。","你给人的第一印象是“小太阳、没心机、跟她在一起不累”。这种长相气质在人群里特别吃香，合照里你一笑，照片的氛围就活了。"],
+  makeup:["妆容走元气路线：橘调、蜜桃调腮红口红，颜色明亮一点更衬你","眉毛别画太细，毛茸茸的野生眉跟你的活泼感最搭","眼妆简单点，重点放在笑起来的卧蚕和眼下腮红上"],
+  hair:["高马尾、丸子头、半扎发都适合你，露出发际线更显精神","锁骨发配一点外翻卷，俏皮感直接拉满","发色可以大胆一点，暖棕、橘棕都衬你的明亮感"]},
+ {key:"fox", name:"赤狐系·眼尾挂", proto:[90,40,55,55,85,65],
+  quote:"“眼尾一挑，故事感就来了，你天生适合被多看一眼。”",
+  profile:["你的五官里最抓人的是眼睛：眼尾上挑、眼神灵动，眉骨和轮廓都带点锐气。别人第一眼看到你，先被眼神勾住，再慢慢品出那种机灵又带点疏离的劲儿——赤狐系的魅力不在亲切，在“有点东西”。","你给人的第一印象多半是“聪明、不好糊弄、有点钓”。不笑的时候距离感拉满，笑起来又瞬间生动，这种反差最让人上头，拍照也特别上镜。"],
+  makeup:["眼线顺着眼尾往上带一点，你的眼型天生吃这一套","眼影选大地色、酒红色系，晕染出深邃感，别画得太粉嫩","口红可以试试正红、砖红，气场和眼神一起支棱起来"],
+  hair:["大波浪、侧分长发最衬你的眼尾，风情但不俗气","发色选深棕、酒红棕，暖里带一点野","刘海慎选齐刘海，容易压住你的锐气，八字刘海更合适"]},
+ {key:"deer", name:"梅花鹿系·林间挂", proto:[30,55,60,65,40,35],
+  quote:"“安安静静站在那，就像林子里透进来的一束光。”",
+  profile:["你的气质是清透的：五官线条干净，眼神柔和里带一点疏离，不吵不闹，却让人忍不住多看。别人第一眼看到你，觉得你干净、安静、有点不食人间烟火——梅花鹿系的好看，是那种不打扰人的好看。","你给人的第一印象多半是“文静、清爽、有距离感但不冷漠”。这种气质特别耐看，越是安静的场合，你越显眼。"],
+  makeup:["底妆越清透越好，伪素颜路线就是为你准备的","眼妆淡淡的，睫毛刷出根根分明，眼睛的清透感别盖住","腮红选低饱和的豆沙、裸粉，扫一点点提气色就行"],
+  hair:["黑长直、低马尾、半扎发都配你，干净就是高级","发色保持深色系，黑茶、深棕最衬你的清透感","可以留一点碎发和鬓角，柔和轮廓又不失清冷"]},
+ {key:"rabbit", name:"垂耳兔系·奶糖挂", proto:[10,90,70,25,70,15],
+  quote:"“眼睛圆圆的，脸蛋软软的，甜度超标但一点不腻。”",
+  profile:["你的长相气质甜度很高：圆眼、圆脸颊、五官小巧圆钝，表情还特别灵动。别人第一眼看到你，先觉得可爱，再觉得好欺负——垂耳兔系的杀伤力，就是让人忍不住想逗你、想护着你。","你给人的第一印象多半是“软萌、乖巧、没什么心眼”。这种气质显小又显嫩，笑起来甜度翻倍，是人群里最容易被记住的可爱挂。"],
+  makeup:["腮红横扫在眼下和鼻梁上，奶糖感直接拉满","眼妆放大圆眼优势：卧蚕、下至、圆弧眼线都适合你","唇妆选水润的奶茶色、草莓色，亮面比哑光更配你"],
+  hair:["双马尾、麻花辫、羊毛卷都是你的主场，蓬松显脸小","齐刘海、空气刘海跟你的圆眼绝配","发色选浅一点的暖调，奶茶色、蜜糖棕都很衬"]},
+ {key:"panda", name:"大熊猫系·松弛挂", proto:[20,75,65,30,20,35],
+  quote:"“不争不抢，往那一坐，自带让人放松的本事。”",
+  profile:["你的气质主打松弛：轮廓圆润柔和，眼神没攻击性，表情淡淡的，不用力讨好谁。别人第一眼看到你，觉得舒服、没压力，像看见大熊猫啃竹子——不用做什么，就让人心情变好。","你给人的第一印象多半是“好相处、情绪稳定、跟她待着不累”。这种长相气质不抢镜，但特别有路人缘，越相处越招人喜欢。"],
+  makeup:["妆容越淡越对味，提气色就行，别下手太重","重点放在好气色上：腮红和口红选自然的豆沙、奶茶色","眼妆简单打底加睫毛，你的松弛感不需要浓妆撑"],
+  hair:["自然垂顺的长发、随手一扎的低马尾都配你","发色选自然黑、深棕，越不折腾越显气质","偶尔烫个慵懒大卷，松弛里带一点精致"]},
+ {key:"swan", name:"黑天鹅系·冷艳挂", proto:[65,30,25,90,35,90],
+  quote:"“脖子一抬，眼神一扫，优雅和距离感一起到位。”",
+  profile:["你的气质是冷艳的：轮廓线条利落，清冷感和气场都拉得很高，不说话的时候自带距离感。别人第一眼看到你，先觉得高级、不好接近，再被那种优雅的劲儿吸引——黑天鹅系的好看，是带门槛的好看。","你给人的第一印象多半是“高冷、有气质、不太敢搭话”。这种长相气质特别适合大场面，往那一站就是焦点，拍照自带杂志感。"],
+  makeup:["底妆走哑光干净路线，修容可以下手，轮廓就是你的武器","眼妆强调眼线和睫毛的利落感，烟熏、小猫眼线都撑得住","口红选正红、梅子色、裸色系，冷艳感直接拉满"],
+  hair:["贴头皮的低盘发、利落高马尾、侧分大波浪都配你","发色选纯黑、冷棕，冷调最衬你的气质","刘海要么没有，要么利落，碎发太多会稀释气场"]},
+ {key:"wolf", name:"雪狼系·孤傲挂", proto:[95,20,15,85,50,85],
+  quote:"“眼神里有野性，骨子里有傲气，你不是谁都能靠近的。”",
+  profile:["你的五官锐气很足：眼尾挑、眉骨立、轮廓分明，眼神直视过来很有压迫感。别人第一眼看到你，先被气场镇住，再好奇你到底是个什么样的人——雪狼系的魅力，在那种不讨好、不迎合的孤傲劲儿。","你给人的第一印象多半是“不好惹、有个性、气场强”。这种长相气质在人群里辨识度极高，笑起来的时候反差感拉满，最让人难忘。"],
+  makeup:["眉毛画出眉峰，你的骨相撑得住利落的眉形","眼妆走深邃路线，大地色、灰棕色晕染，眼线可以拉长","口红选砖红、吃土色、裸棕，野性感和高级感一起拿捏"],
+  hair:["长直发、狼尾、利落短发都适合你，线条感越强越对味","发色选冷黑、灰棕、挑染一点冷色，野性直接翻倍","别留太甜的刘海，你的气质需要露额头"]},
+];
+
+const $ = id => document.getElementById(id);
+let cur = 0, answers = new Array(Q.length).fill(null);
+
+// 开始页类型预览
+$("typeGrid").innerHTML = TYPES.map(t =>
+  `<div>${t.name}<small>${t.quote.replace(/[“”]/g,"")}</small></div>`).join("");
+
+function show(id){
+  ["start","quiz","result"].forEach(s => $(s).hidden = s !== id);
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  const item = Q[cur];
+  $("prog").style.width = (cur / Q.length * 100) + "%";
+  $("qno").textContent = `第 ${cur+1} / ${Q.length} 题`;
+  $("qdim").textContent = DIMS[item.d].name;
+  $("qtext").textContent = item.q;
+  $("backBtn").style.visibility = cur === 0 ? "hidden" : "visible";
+  $("opts").innerHTML = item.o.map((o,i) =>
+    `<button class="opt${answers[cur]===o[1]?" sel":""}" data-v="${o[1]}"><span class="k">${"ABCD"[i]}</span>${o[0]}</button>`).join("");
+  document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    answers[cur] = Number(b.dataset.v);
+    b.classList.add("sel");
+    setTimeout(() => {
+      if (cur < Q.length - 1) { cur++; renderQ(); }
+      else finish();
+    }, 180);
+  }));
+}
+$("startBtn").addEventListener("click", () => { cur = 0; answers.fill(null); show("quiz"); renderQ(); });
+$("backBtn").addEventListener("click", () => { if (cur > 0) { cur--; renderQ(); } });
+$("againBtn").addEventListener("click", () => show("start"));
+
+function finish(){
+  const dimSum = DIMS.map((_,d) =>
+    Q.reduce((s,item,i) => item.d === d ? s + (answers[i] ?? 0) : s, 0));
+  const dimScore = dimSum.map(s => Math.round(s / 12 * 100));
+
+  // 与8种类型原型向量比距离，最近者胜出
+  let type = null, best = Infinity;
+  for (const t of TYPES) {
+    const dist = Math.sqrt(t.proto.reduce((s,p,i) => s + (p - dimScore[i]) ** 2, 0));
+    if (dist < best) { best = dist; type = t; }
+  }
+  const match = Math.max(62, Math.min(98, Math.round(98 - best * 0.35)));
+
+  $("rScore").textContent = match;
+  $("rLevel").textContent = "你的动物颜是";
+  $("rType").textContent = type.name;
+  $("rQuote").textContent = type.quote;
+  $("dims").innerHTML = DIMS.map((d,i) => `
+    <div class="dim">
+      <div class="row"><b>${d.name}</b><span>${dimScore[i]}</span></div>
+      <div class="track"><i style="width:${dimScore[i]}%"></i></div>
+      <small>${d.desc}</small>
+    </div>`).join("");
+  $("rProfile").innerHTML = type.profile.map(p => `<p>${p}</p>`).join("");
+  $("rMakeup").innerHTML = type.makeup.map(a => `<li>${a}</li>`).join("");
+  $("rHair").innerHTML = type.hair.map(a => `<li>${a}</li>`).join("");
+  show("result");
+}
+
+// 示例预览：?demo=high|mid|low 直接看结果页（做图/自查用）
+// high=锐气清冷组→雪狼系·孤傲挂；mid=明亮亲和组→柴犬系·太阳挂；low=柔和软糯组→布偶猫系·云朵挂
+const demo = new URLSearchParams(location.search).get("demo");
+if (demo) {
+  const presets = {
+    high:[3,3,3,2, 1,1,0,1, 1,0,1,1, 3,2,3,2, 2,2,1,2, 3,3,2,3],
+    mid: [1,1,2,1, 2,2,2,2, 3,3,2,3, 0,1,0,1, 3,2,3,2, 2,1,2,1],
+    low: [0,1,0,1, 3,3,2,3, 3,2,3,2, 0,0,1,1, 1,1,2,1, 0,1,1,1],
+  };
+  if (presets[demo]) { answers = presets[demo].slice(); finish(); }
+}
+</script>
+</body>
+</html>

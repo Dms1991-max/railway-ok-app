@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>性格内耗测试 · 你的脑子一天到晚在内耗什么</title>
+<meta name="description" content="24道题，测测你的脑子一天到晚在内耗什么。趣味测试，仅供娱乐参考，非心理诊断。">
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root{
+    --bg:#16101d; --bg2:#201631; --card:#241a38; --card2:#2d2047;
+    --ink:#fdf6ee; --muted:#c9b8d9; --faint:#9a86b5;
+    --pink:#ff5c8a; --pink2:#ff8fab; --gold:#ffc46b; --line:#3d2c5c;
+  }
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(120% 60% at 50% 0%,#33204f 0%,var(--bg) 60%);color:var(--ink);min-height:100vh;}
+  main{max-width:480px;margin:0 auto;padding:20px 18px 56px;}
+  .badge{display:inline-block;border:1px solid var(--line);color:var(--pink2);border-radius:999px;
+    padding:5px 12px;font-size:12px;letter-spacing:.14em;}
+  h1{font-size:34px;line-height:1.25;margin:16px 0 10px;}
+  h1 .hl{color:var(--pink);}
+  .sub{color:var(--muted);line-height:1.75;font-size:15px;margin:0 0 18px;}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+  .meta span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;color:var(--muted);}
+  .meta b{color:var(--ink);}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:700;
+    background:linear-gradient(135deg,var(--pink),#ff7a59);color:#fff;cursor:pointer;
+    box-shadow:0 10px 26px rgba(255,92,138,.35);}
+  .btn:active{transform:scale(.985);}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);box-shadow:none;font-weight:500;}
+  .fine{color:var(--faint);font-size:12px;line-height:1.7;text-align:center;margin-top:16px;}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 6px;}
+  .types div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-size:14px;}
+  .types small{display:block;color:var(--faint);margin-top:3px;font-size:12px;line-height:1.5;}
+  /* quiz */
+  .bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0 6px;}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:99px;transition:width .3s;}
+  .qmeta{display:flex;justify-content:space-between;color:var(--faint);font-size:13px;margin-bottom:14px;}
+  .q{font-size:21px;line-height:1.55;font-weight:700;margin:6px 0 20px;min-height:66px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);
+    color:var(--ink);border-radius:15px;padding:16px 15px;font-size:16px;line-height:1.5;margin-bottom:11px;cursor:pointer;font-family:inherit;}
+  .opt:active,.opt.sel{border-color:var(--pink);background:#38204a;}
+  .opt .k{display:inline-flex;width:24px;height:24px;border-radius:8px;background:var(--card2);color:var(--pink2);
+    align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-right:10px;vertical-align:-6px;}
+  .back{background:none;border:0;color:var(--faint);font-size:14px;padding:10px 2px;cursor:pointer;font-family:inherit;}
+  /* result */
+  .shot{background:linear-gradient(160deg,#3a1f57,#221236 70%);border:1.5px solid #553a7d;border-radius:24px;
+    padding:26px 22px 22px;text-align:center;position:relative;overflow:hidden;}
+  .shot:before{content:"";position:absolute;inset:-40% -20% auto;height:220px;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(255,92,138,.38),transparent 70%);}
+  .shot>*{position:relative;}
+  .shot .tag{color:var(--pink2);font-size:12px;letter-spacing:.3em;}
+  .score{font-size:92px;font-weight:900;line-height:1.05;margin:8px 0 0;
+    background:linear-gradient(180deg,#fff,#ffb3c8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .score small{font-size:20px;-webkit-text-fill-color:var(--faint);}
+  .level{display:inline-block;background:rgba(255,92,138,.18);border:1px solid var(--pink);color:#ffd3df;
+    border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;margin:6px 0 12px;}
+  .typename{font-size:31px;font-weight:900;margin:2px 0 8px;}
+  .quote{color:var(--gold);font-size:16px;line-height:1.65;margin:0 6px;}
+  .shotfoot{margin-top:16px;padding-top:13px;border-top:1px dashed #553a7d;color:var(--faint);font-size:12px;line-height:1.7;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;margin-top:15px;}
+  .card h2{font-size:17px;margin:0 0 13px;}
+  .card h2 .no{color:var(--pink);margin-right:7px;}
+  .card p{color:#eadff5;line-height:1.85;font-size:15px;margin:0 0 10px;}
+  .card p:last-child{margin-bottom:0;}
+  .dim{margin-bottom:14px;}
+  .dim:last-child{margin-bottom:2px;}
+  .dim .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;}
+  .dim .row b{font-size:15px;}
+  .dim .row span{color:var(--pink2);font-weight:800;}
+  .track{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;}
+  .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b388ff,var(--pink));}
+  .dim small{display:block;color:var(--faint);font-size:12px;margin-top:5px;line-height:1.6;}
+  ul.act{margin:0;padding:0;list-style:none;}
+  ul.act li{color:#eadff5;line-height:1.75;font-size:15px;padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line);}
+  ul.act li:last-child{border-bottom:0;padding-bottom:2px;}
+  ul.act li:before{content:"✓";position:absolute;left:2px;top:10px;width:20px;height:20px;border-radius:7px;
+    background:rgba(255,92,138,.18);color:var(--pink2);font-size:12px;font-weight:900;text-align:center;line-height:20px;}
+  .gap{height:14px;}
+  [hidden]{display:none!important;}
+</style>
+</head>
+<body>
+<main>
+  <!-- 开始页 -->
+  <section id="start">
+    <span class="badge">性 格 内 耗 测 试</span>
+    <h1>你的脑子，<br>一天到晚在<span class="hl">内耗</span>什么？</h1>
+    <p class="sub">事情还没发生，脑子里已经演了三遍；事情过去了，又在床上复盘到半夜。24 道题，测测你的内耗值拉到多少格，又是哪一种类型。</p>
+    <div class="meta">
+      <span><b>24</b> 道题</span><span>约 <b>2</b> 分钟</span><span><b>6</b> 个维度</span><span><b>8</b> 种类型</span>
+    </div>
+    <div class="types" id="typeGrid"></div>
+    <div class="gap"></div>
+    <button class="btn" id="startBtn">开始测试</button>
+    <p class="fine">按你最近的真实状态选，别选“应该怎样”。<br>趣味测试，仅供娱乐参考，非心理诊断。</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="qmeta"><span id="qno"></span><span id="qdim"></span></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn">← 上一题</button>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="result" hidden>
+    <div class="shot">
+      <div class="tag">我 的 性 格 内 耗 值</div>
+      <div class="score"><span id="rScore">0</span><small> / 100</small></div>
+      <div><span class="level" id="rLevel"></span></div>
+      <div class="typename" id="rType"></div>
+      <p class="quote" id="rQuote"></p>
+      <div class="shotfoot">截图发给朋友看看，问一句：像不像我？<br>性格内耗测试 · 趣味测试，仅供娱乐参考</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">01</span>六个维度，内耗在哪</h2>
+      <div id="dims"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">02</span>画像解读</h2>
+      <div id="rProfile"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">03</span>在朋友眼里，你大概是这样</h2>
+      <div id="rPartner"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">04</span>让脑子下班的行动清单</h2>
+      <ul class="act" id="rActions"></ul>
+    </div>
+
+    <div class="gap"></div>
+    <button class="btn ghost" id="againBtn">再测一次</button>
+    <p class="fine">趣味测试，仅供娱乐参考，非心理诊断，结果不构成专业建议。<br>分数高不代表你不好，只说明你的脑子最近有点忙。</p>
+  </section>
+</main>
+
+<script>
+// 维度：0自我打折 1脑补剧场 2满分执念 3选择卡顿 4散场回放 5电量透支
+const DIMS = [
+  {name:"自我打折", desc:"还没等别人评价，先给自己扣几分"},
+  {name:"脑补剧场", desc:"一句话、一个表情，脑子里能演一整集"},
+  {name:"满分执念", desc:"做到九十九分，还是盯着缺的那一分"},
+  {name:"选择卡顿", desc:"站在岔路口，两条路都想走、都不敢走"},
+  {name:"散场回放", desc:"聚会散了，脑子里的回放才刚开始"},
+  {name:"电量透支", desc:"明明没干什么大事，一天下来却累得不行"},
+];
+// 每题4选项，分值0-3，顺序已打散
+const Q = [
+ // 自我打折
+ {d:0,q:"做成一件事，别人夸你，你第一反应是？",o:[["运气好而已，换谁都行",3],["谢谢，我也挺满意的",0],["嘴上说没有没有，心里有点开心",1],["先想想哪里做得还不够好",2]]},
+ {d:0,q:"事情出了岔子，你最先想到的是？",o:[["找找原因，下次避开",0],["都怪我，我怎么总是这样",3],["有点自责，但能缓过来",1],["反复想：是不是我能力不行",2]]},
+ {d:0,q:"看到同龄人过得风生水起，你心里？",o:[["替人家高兴，各有各的节奏",0],["羡慕一下，继续过自己的",1],["越看越觉得自己哪哪都不行",3],["会拿自己跟人家逐项对比",2]]},
+ {d:0,q:"要上台发言或者当众展示，你会？",o:[["准备好就上，没啥大不了",0],["有点紧张，但能上",1],["满脑子都是“我肯定会出丑”",3],["总觉得别人都比我讲得好",2]]},
+ // 脑补剧场
+ {d:1,q:"朋友回消息只回了个“嗯”，你会？",o:[["可能在忙，没多想",0],["是不是我哪句话惹到他了",3],["留意一下，等他空了再说",1],["把前面的聊天记录翻一遍找原因",2]]},
+ {d:1,q:"领导（或老师）今天对你说话有点冷淡，你？",o:[["估计他心情不好，跟我没关系",0],["有点在意，但不往心里去",1],["开始猜是不是我哪里做错了",2],["一整天都在琢磨这件事",3]]},
+ {d:1,q:"一群人聊天时突然安静了几秒，你会想？",o:[["正常，话题聊完了而已",0],["是不是我刚才那句冷场了",3],["没感觉，继续吃我的",1],["有点不自在，想找个新话题救场",2]]},
+ {d:1,q:"别人随口一句玩笑，你能琢磨多久？",o:[["听过就忘",0],["笑一下就过去了",1],["反复想他是不是话里有话",2],["琢磨一晚上，还想去问个清楚",3]]},
+ // 满分执念
+ {d:2,q:"交出去的东西，你检查的次数是？",o:[["过一遍就交",0],["改到自己都看烦了才交",3],["重要的时候多看两遍",1],["总觉得还能再好一点，拖着不交",2]]},
+ {d:2,q:"一件事做到八成好，你心里？",o:[["够用了，先交付再说",0],["有点别扭，但能接受",1],["难受，非得补到十成",3],["一直惦记那没做好的两成",2]]},
+ {d:2,q:"计划被打乱了一小步，你会？",o:[["调整一下，继续走",0],["有点烦，很快就适应",1],["整个计划都想推倒重来",3],["心里一直卡着那个小意外",2]]},
+ {d:2,q:"你对自己的要求，更像哪一句？",o:[["差不多就行，开心重要",0],["尽力了就好",1],["要做就做到最好，不然别做",3],["别人能做到，我也必须做到",2]]},
+ // 选择卡顿
+ {d:3,q:"点外卖选餐厅，你通常要多久？",o:[["看两眼就下单",0],["刷半天，最后还是点老几样",2],["纠结一圈，饿过头了还没点",3],["两三家里面选一家，不太费劲",1]]},
+ {d:3,q:"两个都不错的机会摆在面前，你？",o:[["凭直觉选一个，选完不回头",0],["列个清单比一比，选完还有点惦记另一个",2],["拖到最后一天，哪个都怕选错",3],["问问朋友意见，再自己拍板",1]]},
+ {d:3,q:"买了件东西，回家发现另一家更便宜，你？",o:[["买都买了，用着开心就行",0],["有点肉疼，过会儿就忘了",1],["越想越亏，恨不得退了重买",3],["反复对比，觉得自己又选错了",2]]},
+ {d:3,q:"周末去哪玩、吃什么这类小事，你？",o:[["随便定一个就出发",0],["想一会儿，能定下来",1],["在几个选项之间来回跳，最后哪都没去",3],["总想选那个“最不亏”的",2]]},
+ // 散场回放
+ {d:4,q:"聚会结束回到家，你脑子里在干嘛？",o:[["洗洗睡了，挺开心的",0],["想想今天聊得不错的地方",1],["逐句回放：那句是不是说错了",3],["想起一两个小尴尬，有点别扭",2]]},
+ {d:4,q:"白天跟人拌了句嘴，夜里躺下你会？",o:[["早忘了，沾枕头就睡",0],["想起来有点气，很快就睡着",1],["在脑子里把对话重演，还给自己改台词",3],["越想越清醒，恨当时没发挥好",2]]},
+ {d:4,q:"发出去的消息、朋友圈，你会回头看吗？",o:[["发了就不管了",0],["偶尔看看有没有人回复",1],["反复看，越看越觉得措辞有问题",3],["想删掉重发，又怕被人发现",2]]},
+ {d:4,q:"很久以前的一件糗事，你还会想起来吗？",o:[["基本想不起来了",0],["偶尔想起，笑一下就过",1],["想起来还是脚趾抠地，难受好一阵",3],["半夜突然想起，整个人都清醒了",2]]},
+ // 电量透支
+ {d:5,q:"一天没干什么大事，晚上你的状态是？",o:[["还挺有精神，能再玩会儿",0],["有点累，休息一下就好",1],["累得像跑了十公里，只想躺着",3],["身体不累，脑子累",2]]},
+ {d:5,q:"周末休息，你真正放松下来了吗？",o:[["睡饱玩够，满血复活",0],["大体放松，偶尔想想下周的事",1],["人躺着，脑子还在转下周的安排",3],["休息也带着负罪感，觉得该干点正事",2]]},
+ {d:5,q:"同时有几件事等着你，你会？",o:[["一件一件来，不慌",0],["有点压力，能排开顺序",1],["脑子里全是事，却一件都动不了",3],["越想越累，先刷会儿手机逃避一下",2]]},
+ {d:5,q:"你给自己留的“什么都不想”的时间？",o:[["每天都有，雷打不动",0],["偶尔有，看心情",1],["几乎没有，脑子停不下来",3],["想留，但一停下来就开始想事情",2]]},
+];
+
+const TYPES = [
+ {key:"discount", dim:0, name:"先道歉的人", quote:"“还没等别人开口，你已经先把自己批评完了。”",
+  profile:["你的内耗，长在一张自我打折的价签上。事情做成了，你说运气好；事情搞砸了，你说都怪我。别人夸你一句，你要先在心里打个对折，才敢收下。","说白了，你对自己比对谁都严。朋友犯同样的错，你能安慰人家半天；轮到自己，一句好话都舍不得给。久而久之，你干什么都先矮半截，明明实力不差，气势先输了。"],
+  partner:"朋友眼里的你：靠谱、好相处，就是太不自信了。他们夸你，你总摆手说没有；他们都觉得你挺厉害，只有你自己不信。有时候他们想拉你一把，都不知道从哪夸起。",
+  actions:["被夸的时候只说“谢谢”，别急着解释和打折","出错时先写原因，不写“我不行”，把事和人分开","每天记一件自己做得还不错的小事，攒着看"]},
+ {key:"theatre", dim:1, name:"脑内编剧", quote:"“别人一句话，你能续写出一整季。”",
+  profile:["你的脑子里住着一个编剧。朋友回个“嗯”，你能写出他生气了、他烦你了、你们要绝交了三集剧情；领导脸色冷一点，你一整天都在猜自己哪做错了。","你不是想太多，你是太在意别人的感受，在意到把每个表情、每句短话都当成信号。可大多数时候，人家就是在忙、就是累了，剧本全是你一个人写的，演员本人根本没出演。"],
+  partner:"朋友眼里的你：细心、体贴，就是有时候小心翼翼得让人心疼。他们随口一句话，你能惦记好几天；他们想跟你说“真没事”，又怕越解释你越琢磨。",
+  actions:["先按最普通的解释理解：他只是在忙","想追问之前等一晚，明天还惦记再问","把猜测写下来，过几天回头看，十次有九次没发生"]},
+ {key:"fullmark", dim:2, name:"99分不眠者", quote:"“九十九分到手，你盯着的还是缺的那一分。”",
+  profile:["你的内耗来自那一分。东西改到自己都看烦了才敢交，计划乱了一小步就想推倒重来，一件事做到八成，你心里跟扎了根刺似的，非得补满才踏实。","认真是你的本事，可满分执念把本事变成了枷锁。你花在最后那一分上的时间，够别人做完两件事了。更累的是，做完你也不开心，只想着下次必须更好。"],
+  partner:"朋友眼里的你：靠谱天花板，交给你办的事最放心。但他们也心疼你——明明已经很好了，你还在熬夜抠细节。他们劝你“差不多就行”，你嘴上答应，手上还在改。",
+  actions:["交东西前给自己定个截止点，到点就交，不回头改","八成好先交付，剩下两成有空再补","每周故意留一件小事“差不多就行”，练练手感"]},
+ {key:"crossroad", dim:3, name:"岔路口钉子户", quote:"“两条路都挺好，你偏偏在路口站了一整天。”",
+  profile:["你的内耗卡在选择上。点个外卖能刷半小时，两个机会摆在面前，你怕选错、怕后悔、怕错过更好的，拖到最后一天才咬牙选一个，选完还惦记另一个。","你不是没主见，你是太想选到“最不亏”的那个。可生活哪有标准答案，选之前纠结三天，选之后再后悔三天，真正用来走路的时间反而最少。"],
+  partner:"朋友眼里的你：跟你出门，选餐厅能选到大家都饿过头。他们不讨厌你，就是想替你拍板——“就这家，走！”你被推着走的时候，反而最轻松。",
+  actions:["小事给自己三分钟，时间到闭眼选一个","选完就翻篇，不比价、不回头看另一个选项","大事列清单只比三条，比完就定，别无限加条件"]},
+ {key:"replay", dim:4, name:"回家路上剪辑师", quote:"“聚会散了，你脑子里的回放才刚开始。”",
+  profile:["你的战场在散场之后。聚会上聊得挺开心，回到家脑子就开始剪辑：那句是不是说错了，那个表情是不是太夸张，几年前的一件糗事，半夜突然想起来，整个人都清醒了。","你回放的从来不是高光时刻，全是小尴尬。可说实话，别人早忘了——大家回家复盘的，都是他们自己那句。你的那句，根本没人存档。"],
+  partner:"朋友眼里的你：相处起来很舒服，聊得来、接得住话。他们完全不知道你回家还要逐句复盘，更不知道你为一句玩笑难受了好几天。在他们那儿，那天就是开心的一天。",
+  actions:["回放只给十分钟，到点就停，明天再说","想起糗事时提醒自己：别人复盘的是他们自己","发出去的消息不回头看措辞，发了就翻篇"]},
+ {key:"battery", dim:5, name:"硬撑充电宝", quote:"“你给所有人充电，唯独忘了给自己插上电。”",
+  profile:["你的内耗是电量问题。明明没干什么大事，一天下来累得像跑了十公里；周末人躺着，脑子还在转下周的安排；休息都带着负罪感，总觉得该干点正事。","你不是懒，也不是矫情，你是长期待机、从不关机。事情一件接一件在脑子里排队，你却一件都动不了——那不是拖延，是电量见底了，系统在自动省电。"],
+  partner:"朋友眼里的你：随叫随到、有求必应，是大家的充电宝。可他们很少见你喊累，约你你永远说“行”。等你哪天突然没电了，他们才发现，你早就透支很久了。",
+  actions:["每天留二十分钟什么都不想，手机放远点","休息不带负罪感，躺着就是正事","事情堆着时只挑最小的一件先做，做完再说下一件"]},
+ {key:"allhigh", dim:-1, name:"全天候内耗总部", quote:"“六个部门全在加班，你的脑子一刻没下过班。”",
+  profile:["先给自己打折、再脑补一整集、非要满分、选择卡半天、散场还回放、最后电量透支——你这是全套都占了。白天应付生活，夜里脑子开会，一天二十四小时，你的内心戏比谁都忙。","先说一句：这不代表你不好。恰恰相反，你是太认真、太在意了，在意到把自己耗干了。别人看到的是一个靠谱又体贴的人，只有你知道，维持这一切有多费电。"],
+  partner:"朋友眼里的你：靠谱、细心、好相处，什么事交给你都放心。但他们也隐隐觉得你累——你很少喊累，可你的累藏在每句“没事”后面。他们想帮你，又不知道从哪下手。",
+  actions:["先挑最耗你的一个维度松，别想着六个一起改","每天给脑子定个下班时间，到点就不复盘、不预演","把“我是不是不够好”换成“今天这样，已经可以了”"]},
+ {key:"chill", dim:-2, name:"脑子下班族", quote:"“你的脑子到点下班，从不陪你加班内耗。”",
+  profile:["朋友回个“嗯”？他在忙。事情做到八成？够用了。聚会散场？洗洗睡了。你的内耗值低得让人羡慕，脑子该转的时候转，该停的时候停，从不自己给自己加戏。","这种松弛不是没心没肺，是你心里有底：知道自己几斤几两，也知道大多数事没那么重要。多少人熬夜复盘想修炼的，就是你现在这个状态。"],
+  partner:"朋友眼里的你：跟你待着最舒服，不用猜你的情绪，也不用怕说错话。唯一的小风险是，你太松弛了，朋友难受的时候找你倾诉，你一句“想开点”就给人家打发了——记得先听完再安慰。",
+  actions:["保持你的节奏，别被别人的内耗带跑偏","朋友内耗时多听少劝，你的松弛本身就是安慰","把省下来的脑子，用在真正想做的事上"]},
+];
+
+const LEVELS = [
+ {max:34, name:"脑子下班区"},
+ {max:54, name:"偶尔加班区"},
+ {max:74, name:"经常开会区"},
+ {max:100, name:"全天候运转区"},
+];
+
+const $ = id => document.getElementById(id);
+let cur = 0, answers = new Array(Q.length).fill(null);
+
+// 开始页类型预览
+$("typeGrid").innerHTML = TYPES.map(t =>
+  `<div>${t.name}<small>${t.quote.replace(/[“”]/g,"")}</small></div>`).join("");
+
+function show(id){
+  ["start","quiz","result"].forEach(s => $(s).hidden = s !== id);
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  const item = Q[cur];
+  $("prog").style.width = (cur / Q.length * 100) + "%";
+  $("qno").textContent = `第 ${cur+1} / ${Q.length} 题`;
+  $("qdim").textContent = DIMS[item.d].name;
+  $("qtext").textContent = item.q;
+  $("backBtn").style.visibility = cur === 0 ? "hidden" : "visible";
+  $("opts").innerHTML = item.o.map((o,i) =>
+    `<button class="opt${answers[cur]===o[1]?" sel":""}" data-v="${o[1]}"><span class="k">${"ABCD"[i]}</span>${o[0]}</button>`).join("");
+  document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    answers[cur] = Number(b.dataset.v);
+    b.classList.add("sel");
+    setTimeout(() => {
+      if (cur < Q.length - 1) { cur++; renderQ(); }
+      else finish();
+    }, 180);
+  }));
+}
+$("startBtn").addEventListener("click", () => { cur = 0; answers.fill(null); show("quiz"); renderQ(); });
+$("backBtn").addEventListener("click", () => { if (cur > 0) { cur--; renderQ(); } });
+$("againBtn").addEventListener("click", () => show("start"));
+
+function finish(){
+  const dimSum = DIMS.map((_,d) =>
+    Q.reduce((s,item,i) => item.d === d ? s + (answers[i] ?? 0) : s, 0));
+  const dimScore = dimSum.map(s => Math.round(s / 12 * 100));
+  const total = Math.round(dimScore.reduce((a,b)=>a+b,0) / DIMS.length);
+  const level = LEVELS.find(l => total <= l.max).name;
+
+  let type;
+  if (total < 35) type = TYPES.find(t => t.key === "chill");
+  else if (dimScore.every(s => s >= 58)) type = TYPES.find(t => t.key === "allhigh");
+  else {
+    const top = dimScore.indexOf(Math.max(...dimScore));
+    type = TYPES.find(t => t.dim === top);
+  }
+
+  $("rScore").textContent = total;
+  $("rLevel").textContent = level;
+  $("rType").textContent = type.name;
+  $("rQuote").textContent = type.quote;
+  $("dims").innerHTML = DIMS.map((d,i) => `
+    <div class="dim">
+      <div class="row"><b>${d.name}</b><span>${dimScore[i]}</span></div>
+      <div class="track"><i style="width:${dimScore[i]}%"></i></div>
+      <small>${d.desc}</small>
+    </div>`).join("");
+  $("rProfile").innerHTML = type.profile.map(p => `<p>${p}</p>`).join("");
+  $("rPartner").innerHTML = `<p>${type.partner}</p>`;
+  $("rActions").innerHTML = type.actions.map(a => `<li>${a}</li>`).join("");
+  show("result");
+}
+
+// 示例预览：?demo=high|mid|low 直接看结果页（做图/自查用）
+const demo = new URLSearchParams(location.search).get("demo");
+if (demo) {
+  const presets = {
+    high:[3,2,3,2, 2,3,2,2, 3,3,2,2, 2,2,3,1, 2,3,2,2, 3,3,3,2],
+    mid: [1,2,1,1, 2,1,2,1, 3,2,3,2, 1,1,2,1, 2,2,1,1, 1,1,1,1],
+    low: [0,1,0,0, 1,0,0,1, 0,0,1,0, 1,0,1,0, 0,1,0,0, 0,0,1,0],
+  };
+  if (presets[demo]) { answers = presets[demo].slice(); finish(); }
+}
+</script>
+</body>
+</html>
