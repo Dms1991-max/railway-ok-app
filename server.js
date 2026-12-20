@@ -1,4 +1,8 @@
 const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const loveTestPage = fs.readFileSync(path.join(__dirname, 'love-test.html'), 'utf8');
 
 const port = Number(process.env.PORT) || 8080;
 
@@ -199,6 +203,12 @@ const server = http.createServer((req, res) => {
   if (path === '/') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(page);
+    return;
+  }
+
+  if (path === '/love-test' || path === '/love-test/') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(loveTestPage);
     return;
   }
 

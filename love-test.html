@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>恋爱紧绷度测试 · 你是哪一种恋人</title>
+<meta name="description" content="24道题，测测你在恋爱里有多紧绷。趣味测试，仅供娱乐参考。">
+<style>
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root{
+    --bg:#16101d; --bg2:#201631; --card:#241a38; --card2:#2d2047;
+    --ink:#fdf6ee; --muted:#c9b8d9; --faint:#9a86b5;
+    --pink:#ff5c8a; --pink2:#ff8fab; --gold:#ffc46b; --line:#3d2c5c;
+  }
+  body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(120% 60% at 50% 0%,#33204f 0%,var(--bg) 60%);color:var(--ink);min-height:100vh;}
+  main{max-width:480px;margin:0 auto;padding:20px 18px 56px;}
+  .badge{display:inline-block;border:1px solid var(--line);color:var(--pink2);border-radius:999px;
+    padding:5px 12px;font-size:12px;letter-spacing:.14em;}
+  h1{font-size:34px;line-height:1.25;margin:16px 0 10px;}
+  h1 .hl{color:var(--pink);}
+  .sub{color:var(--muted);line-height:1.75;font-size:15px;margin:0 0 18px;}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+  .meta span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;color:var(--muted);}
+  .meta b{color:var(--ink);}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:700;
+    background:linear-gradient(135deg,var(--pink),#ff7a59);color:#fff;cursor:pointer;
+    box-shadow:0 10px 26px rgba(255,92,138,.35);}
+  .btn:active{transform:scale(.985);}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);box-shadow:none;font-weight:500;}
+  .fine{color:var(--faint);font-size:12px;line-height:1.7;text-align:center;margin-top:16px;}
+  .types{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 6px;}
+  .types div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-size:14px;}
+  .types small{display:block;color:var(--faint);margin-top:3px;font-size:12px;line-height:1.5;}
+  /* quiz */
+  .bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0 6px;}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:99px;transition:width .3s;}
+  .qmeta{display:flex;justify-content:space-between;color:var(--faint);font-size:13px;margin-bottom:14px;}
+  .q{font-size:21px;line-height:1.55;font-weight:700;margin:6px 0 20px;min-height:66px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);
+    color:var(--ink);border-radius:15px;padding:16px 15px;font-size:16px;line-height:1.5;margin-bottom:11px;cursor:pointer;font-family:inherit;}
+  .opt:active,.opt.sel{border-color:var(--pink);background:#38204a;}
+  .opt .k{display:inline-flex;width:24px;height:24px;border-radius:8px;background:var(--card2);color:var(--pink2);
+    align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-right:10px;vertical-align:-6px;}
+  .back{background:none;border:0;color:var(--faint);font-size:14px;padding:10px 2px;cursor:pointer;font-family:inherit;}
+  /* result */
+  .shot{background:linear-gradient(160deg,#3a1f57,#221236 70%);border:1.5px solid #553a7d;border-radius:24px;
+    padding:26px 22px 22px;text-align:center;position:relative;overflow:hidden;}
+  .shot:before{content:"";position:absolute;inset:-40% -20% auto;height:220px;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(255,92,138,.38),transparent 70%);}
+  .shot>*{position:relative;}
+  .shot .tag{color:var(--pink2);font-size:12px;letter-spacing:.3em;}
+  .score{font-size:92px;font-weight:900;line-height:1.05;margin:8px 0 0;
+    background:linear-gradient(180deg,#fff,#ffb3c8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .score small{font-size:20px;-webkit-text-fill-color:var(--faint);}
+  .level{display:inline-block;background:rgba(255,92,138,.18);border:1px solid var(--pink);color:#ffd3df;
+    border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;margin:6px 0 12px;}
+  .typename{font-size:31px;font-weight:900;margin:2px 0 8px;}
+  .quote{color:var(--gold);font-size:16px;line-height:1.65;margin:0 6px;}
+  .shotfoot{margin-top:16px;padding-top:13px;border-top:1px dashed #553a7d;color:var(--faint);font-size:12px;line-height:1.7;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;margin-top:15px;}
+  .card h2{font-size:17px;margin:0 0 13px;}
+  .card h2 .no{color:var(--pink);margin-right:7px;}
+  .card p{color:#eadff5;line-height:1.85;font-size:15px;margin:0 0 10px;}
+  .card p:last-child{margin-bottom:0;}
+  .dim{margin-bottom:14px;}
+  .dim:last-child{margin-bottom:2px;}
+  .dim .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;}
+  .dim .row b{font-size:15px;}
+  .dim .row span{color:var(--pink2);font-weight:800;}
+  .track{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;}
+  .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#b388ff,var(--pink));}
+  .dim small{display:block;color:var(--faint);font-size:12px;margin-top:5px;line-height:1.6;}
+  ul.act{margin:0;padding:0;list-style:none;}
+  ul.act li{color:#eadff5;line-height:1.75;font-size:15px;padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--line);}
+  ul.act li:last-child{border-bottom:0;padding-bottom:2px;}
+  ul.act li:before{content:"✓";position:absolute;left:2px;top:10px;width:20px;height:20px;border-radius:7px;
+    background:rgba(255,92,138,.18);color:var(--pink2);font-size:12px;font-weight:900;text-align:center;line-height:20px;}
+  .gap{height:14px;}
+  [hidden]{display:none!important;}
+</style>
+</head>
+<body>
+<main>
+  <!-- 开始页 -->
+  <section id="start">
+    <span class="badge">恋 爱 紧 绷 度 测 试</span>
+    <h1>谈个恋爱，<br>你到底有多<span class="hl">紧绷</span>？</h1>
+    <p class="sub">消息发出去三分钟没回，你已经在脑子里演完分手大戏了？24 道题，测测你的紧绷值拉到多少格，又是哪一种恋人。</p>
+    <div class="meta">
+      <span><b>24</b> 道题</span><span>约 <b>2</b> 分钟</span><span><b>6</b> 个维度</span><span><b>8</b> 种类型</span>
+    </div>
+    <div class="types" id="typeGrid"></div>
+    <div class="gap"></div>
+    <button class="btn" id="startBtn">开始测试</button>
+    <p class="fine">按你最近一段关系里的真实状态选，别选“应该怎样”。<br>趣味测试，仅供娱乐参考，非心理诊断。</p>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="quiz" hidden>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="qmeta"><span id="qno"></span><span id="qdim"></span></div>
+    <div class="q" id="qtext"></div>
+    <div id="opts"></div>
+    <button class="back" id="backBtn">← 上一题</button>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="result" hidden>
+    <div class="shot">
+      <div class="tag">我 的 恋 爱 紧 绷 值</div>
+      <div class="score"><span id="rScore">0</span><small> / 100</small></div>
+      <div><span class="level" id="rLevel"></span></div>
+      <div class="typename" id="rType"></div>
+      <p class="quote" id="rQuote"></p>
+      <div class="shotfoot">截图发给 TA 看看，问一句：像不像我？<br>恋爱紧绷度测试 · 趣味测试，仅供娱乐参考</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">01</span>六个维度，紧绷在哪</h2>
+      <div id="dims"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">02</span>画像解读</h2>
+      <div id="rProfile"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">03</span>在 TA 眼里，你大概是这样</h2>
+      <div id="rPartner"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">04</span>松一松的行动清单</h2>
+      <ul class="act" id="rActions"></ul>
+    </div>
+
+    <div class="gap"></div>
+    <button class="btn ghost" id="againBtn">再测一次</button>
+    <p class="fine">本测试为趣味娱乐内容，结果不构成心理诊断或专业建议。<br>分数高不代表你不好，只说明你在这段关系里绷得有点紧。</p>
+  </section>
+</main>
+
+<script>
+// 维度：0回复雷达 1占有温度 2信任缺口 3沟通负重 4退避倾向 5内耗转速
+const DIMS = [
+  {name:"回复雷达", desc:"消息没回时，你的雷达转多快"},
+  {name:"占有温度", desc:"想把 TA 圈在自己视线里的程度"},
+  {name:"信任缺口", desc:"总想找证据确认 TA 还爱你的程度"},
+  {name:"沟通负重", desc:"一句话要在心里过几遍才敢发"},
+  {name:"退避倾向", desc:"一吵架就想躲起来、冷处理"},
+  {name:"内耗转速", desc:"夜里复盘白天对话的转速"},
+];
+// 每题4选项，分值0-3，顺序已打散
+const Q = [
+ // 回复雷达
+ {d:0,q:"你发了条消息，TA 半小时没回，你会？",o:[["该干嘛干嘛，想起来再看",0],["瞄一眼手机，继续手头的事",1],["隔几分钟就解锁看一次",2],["已经在想是不是哪句话说错了",3]]},
+ {d:0,q:"TA 说“在忙，晚点聊”，你心里？",o:[["行，那我先忙我的",0],["有点失落，但能理解",1],["开始猜 TA 到底在忙什么",2],["觉得 TA 就是不想理我",3]]},
+ {d:0,q:"TA 回消息的语气突然变短（“嗯”“好”），你？",o:[["可能在忙，没多想",0],["留意一下，等 TA 空了再聊",1],["立刻追问“你怎么了”",2],["翻聊天记录找自己说错哪句",3]]},
+ {d:0,q:"睡前 TA 没说晚安就没影了，你？",o:[["我也睡，明天再说",0],["发一句晚安就放下手机",1],["等到困得不行才睡",2],["越等越清醒，脑子停不下来",3]]},
+ // 占有温度
+ {d:1,q:"TA 跟异性同事单独吃工作餐，你？",o:[["正常，工作嘛",0],["心里咯噔一下，但不说",1],["会问清楚都有谁、聊了什么",2],["希望 TA 以后别单独跟异性吃饭",3]]},
+ {d:1,q:"TA 周末想跟朋友出去玩，不带你，你？",o:[["去呗，我也有自己的安排",0],["有点想去，但尊重 TA",1],["嘴上说去吧，心里一直惦记",2],["不太开心，觉得 TA 不想陪我",3]]},
+ {d:1,q:"TA 的朋友圈出现你不认识的人，你？",o:[["划过去，没感觉",0],["好奇，但不会追问",1],["会点进头像看半天",2],["必须问清楚这人是谁",3]]},
+ {d:1,q:"你希望 TA 报备行程到什么程度？",o:[["不用报备，回来就行",0],["大概说一声去哪就好",1],["到哪、跟谁，最好都说",2],["实时位置共享才安心",3]]},
+ // 信任缺口
+ {d:2,q:"TA 给异性的朋友圈点了赞，你？",o:[["点个赞而已",0],["看一眼是谁，没下文",1],["把那条朋友圈翻来覆去看",2],["开始怀疑 TA 对人家有意思",3]]},
+ {d:2,q:"TA 手机扣在桌上，你心里？",o:[["没想法",0],["偶尔好奇，但不会动",1],["总觉得里面藏了什么",2],["很想找机会看一眼",3]]},
+ {d:2,q:"TA 突然对你特别好（送礼物、说甜话），你？",o:[["开心，收下",0],["开心，顺便夸 TA 两句",1],["有点警惕：无事献殷勤？",2],["怀疑 TA 是不是做了对不起我的事",3]]},
+ {d:2,q:"你多久需要 TA 证明一次“还爱你”？",o:[["不用证明，日常就够了",0],["偶尔撒个娇确认一下",1],["经常问“你爱不爱我”",2],["不问就心慌，问了也不全信",3]]},
+ // 沟通负重
+ {d:3,q:"想提一个小要求（比如陪我去个地方），你？",o:[["直接说",0],["找个合适的时机说",1],["在心里排练好几遍措辞",2],["怕 TA 嫌烦，干脆不提了",3]]},
+ {d:3,q:"TA 做了件让你不舒服的小事，你？",o:[["当场就说，语气平和",0],["等气消了再提",1],["憋着，等 TA 自己发现",2],["憋到爆发，翻旧账一起算",3]]},
+ {d:3,q:"发消息前，你改来改去的频率？",o:[["想到啥发啥",0],["偶尔斟酌一下用词",1],["删了写、写了删是常态",2],["一句话能纠结十分钟",3]]},
+ {d:3,q:"跟 TA 聊天，你怕说错话的程度？",o:[["不怕，聊错了就笑过去",0],["重要话题会小心点",1],["经常复盘自己哪句说得不好",2],["宁可少说，也不想说错",3]]},
+ // 退避倾向
+ {d:4,q:"吵架吵到一半，你最想？",o:[["把话说完，解决掉",0],["先暂停一下，冷静了再聊",1],["躲开，等 TA 来找我",2],["拉黑/关机，谁也别找我",3]]},
+ {d:4,q:"TA 情绪上来了，声音变大，你？",o:[["稳住，听 TA 说完",0],["有点慌，但还能回应",1],["大脑空白，只想逃",2],["直接沉默，什么都不想说",3]]},
+ {d:4,q:"冷战的时候，通常谁先开口？",o:[["谁有空谁先，不计较",0],["大多是我，但我不委屈",1],["等 TA 先开口，等不到就难受",2],["宁可一直冷着，也不先低头",3]]},
+ {d:4,q:"关系里出现大问题（比如异地、家里反对），你？",o:[["拉着 TA 一起想办法",0],["先难受一阵，再面对",1],["下意识想逃避，不敢细想",2],["想过分手算了，省得麻烦",3]]},
+ // 内耗转速
+ {d:5,q:"夜里躺下，白天跟 TA 的对话会在脑子里重播吗？",o:[["不会，沾枕头就睡",0],["偶尔想起一两句",1],["经常逐句复盘",2],["越复盘越睡不着",3]]},
+ {d:5,q:"TA 一句无心的话，你能琢磨多久？",o:[["听过就忘",0],["想一下，没下文就放下",1],["反复想 TA 是不是有别的意思",2],["琢磨一整天，还去问朋友",3]]},
+ {d:5,q:"你会不会拿自己跟 TA 的前任比？",o:[["不会，没意义",0],["偶尔闪过这个念头",1],["经常比，还越比越没底",2],["把 TA 前任的社交账号都看过",3]]},
+ {d:5,q:"这段关系里，你累的程度？",o:[["不累，挺滋润",0],["偶尔累，整体还好",1],["经常觉得心累",2],["累到怀疑自己是不是不值得被爱",3]]},
+];
+
+const TYPES = [
+ {key:"radar", dim:0, name:"秒回守夜人", quote:"“你不是想查 TA，你是怕那句晚安没人接。”",
+  profile:["你的紧绷全长在手机上。消息发出去，眼睛就离不开屏幕：TA 回得快，你一整天都亮堂；TA 慢了半小时，你能把聊天记录翻三遍，找自己哪句说错了。语气从“哈哈哈哈”变成“嗯”，你比天气预报还敏感。","说白了，你要的不是秒回，是确认——确认自己在 TA 那里排在前面。等回复的那段时间，你什么都干不进去，这才是最耗你的地方。"],
+  partner:"TA 大概觉得：跟你聊天不能断片，忙起来没回消息，回来要先哄人。有时候 TA 不是不想回，是怕回晚了你又多想，干脆等空了认真回——结果你等得更慌。",
+  actions:["给等待设个上限：发完消息就把手机扣下，半小时后再看","想追问“你怎么了”之前，先问自己：TA 是不是只是在忙","把确认感从回复速度，挪到见面时的状态上看"]},
+ {key:"possess", dim:1, name:"定位巡逻员", quote:"“你圈住的不是 TA，是你自己的不安。”",
+  profile:["TA 去哪、跟谁、几点回，你都想心里有数。朋友圈里出现个陌生面孔，你能点进人家主页研究半天；TA 跟朋友出去不带你，你嘴上说“去吧”，心里已经跟了一路。","你不是控制欲强，你是怕被落下。TA 的世界越大，你越觉得自己那块位置不稳，所以总想把边界画小一点，好像这样就安全了。"],
+  partner:"TA 的感受多半是：被爱，但有点喘不过气。报备从自愿变成义务之后，TA 反而开始报喜不报忧，省得解释——你越巡逻，TA 越想躲开巡逻。",
+  actions:["报备只留一档：去哪大概说一声，不查岗、不追问细节","TA 出去玩的晚上，给自己也安排一件正事，别干等","想查 TA 朋友圈之前，先去做十分钟自己的事"]},
+ {key:"evidence", dim:2, name:"证据收藏家", quote:"“你收集了一堆证据，却始终没等到想要的那个结论。”",
+  profile:["TA 给异性点个赞，你能把那条朋友圈看五遍；TA 手机扣在桌上，你心里就开始打鼓；TA 突然对你好，你第一反应不是开心，是“无事献殷勤”。你的脑子像个侦探，什么细节都不放过。","可证据越收集，你越不安。因为你要的从来不是证据，是百分之百的确定——而感情里，偏偏没有这个东西。"],
+  partner:"TA 大概有点委屈：明明什么都没做，却总像在被审。解释多了累，解释少了你更怀疑，TA 慢慢就不爱解释了，你的证据库反而越攒越厚。",
+  actions:["点赞就是点赞，先按最普通的解释理解，别加戏","想翻 TA 手机的念头冒出来时，记下来，过夜再看还想不想翻","把“你爱不爱我”换成具体的：“这周末陪我吃顿好的呗”"]},
+ {key:"translator", dim:3, name:"读心翻译官", quote:"“你把每句话都翻译了三遍，唯独没把自己的话说出口。”",
+  profile:["你发消息要改好几遍，提个小要求要在心里排练，TA 哪句话语气不对，你能翻译出三层意思。你的体贴是真的，你的累也是真的——所有话都先在心里过审，过的全是自己这关。","问题是，TA 不是你肚子里的蛔虫。你憋着不说的那些，TA 一件都不知道，只觉得你最近有点闷。"],
+  partner:"TA 眼里的你：好相处、不吵不闹，就是有时候突然就低气压了，问你怎么了你说“没事”。TA 猜不透，猜久了就懒得猜了。",
+  actions:["小要求直接说，别排练，TA 拒绝了天也不会塌","不舒服的事当周说清，别攒到爆发翻旧账","消息写完就发，改第三遍的时候直接点发送"]},
+ {key:"ghost", dim:4, name:"已读蒸发者", quote:"“你不是不在乎，你是怕一开口就吵得更凶。”",
+  profile:["一吵架你就想消失：沉默、躲开、等 TA 来找。不是你没感情，是冲突一来你的大脑就断电，只剩下“逃”这一个选项。冷战能冷好几天，话在心里排练了八百遍，就是发不出去。","你怕的其实是把话说绝了没法收场。可你越蒸发，TA 越觉得你不在乎，两个人就这么一个追、一个躲，越追越躲。"],
+  partner:"TA 的感受是：一拳打在棉花上。TA 越想把话说开，你越沉默；TA 最后也累了，开始学你的样子不说话——那才是真危险的时候。",
+  actions:["吵架时先报个暂停时间：“我冷静二十分钟，回来聊”，别直接消失","说不出长篇，就先发一句：“我没想分手，我就是有点乱”","冷战别过夜，睡前至少发个晚安，把门留条缝"]},
+ {key:"replay", dim:5, name:"深夜复盘员", quote:"“白天没说出口的话，夜里全在你脑子里开会。”",
+  profile:["你的战场在夜里。白天 TA 一句无心的话，你能琢磨到凌晨；跟 TA 的对话逐句重播，哪句说得不好、哪个表情不对，全要复盘一遍。还老拿自己跟 TA 的前任比，越比越没底。","你不是作，你是太想把这段关系经营好，好到把自己绷成了一根弦。累的不是恋爱，是你脑子里那个停不下来的会议室。"],
+  partner:"TA 可能完全不知道你夜里在复盘，只觉得你偶尔情绪低落、需要哄。TA 哄的是表面，你难受的是根子，两个人总对不上频道。",
+  actions:["复盘只给十分钟，时间到就停，明天再说","拿自己跟前任比的时候提醒自己：TA 选的是现在","累了就直说“我今天有点丧，抱一下”，别等 TA 猜"]},
+ {key:"allhigh", dim:-1, name:"六边形紧绷者", quote:"“六个维度全亮红灯，你不是不爱，是爱得太用力了。”",
+  profile:["等回复焦虑、想圈住 TA、总找证据、说话小心翼翼、吵架想躲、夜里还复盘——你这是全套都占了。谈个恋爱像上岗值班，一刻都不敢松懈，生怕哪里没盯住，关系就出岔子。","先说一句：这不代表你不好。恰恰相反，你是太在乎了，在乎到把自己耗干了。TA 得到的是一份满格的爱，你留给自己的电量却快见底了。"],
+  partner:"TA 大概是又感动又心疼，还有点无力：怎么哄你都还是紧绷。时间长了 TA 会怕——怕自己的正常生活，都会变成你的压力来源。",
+  actions:["先挑最耗你的一个维度松，别想着六个一起改","每周留半天完全自己的时间，不报备、不查岗、不复盘","把“我是不是不够好”换成“我们这样过，舒服吗”"]},
+ {key:"chill", dim:-2, name:"佛系同行者", quote:"“你谈的不是恋爱，是两个人并排走路。”",
+  profile:["消息晚回？没事。TA 跟朋友出去？去呗。吵架了？把话说开就完了。你的紧绷值低得让人羡慕，谈恋爱对你来说是加餐，不是主食——你自己的生活本来就满，TA 是锦上添花。","这种松弛不是不在乎，是你心里有底：知道自己值得被爱，也知道 TA 跑不掉。多少人熬夜复盘想修炼的，就是你现在这个状态。"],
+  partner:"TA 跟你在一起大概率很舒服，不用报备、不用猜你的情绪。唯一的小风险是：TA 偶尔会怀疑，你是不是没那么在乎——记得偶尔主动黏一下。",
+  actions:["保持你的节奏，别被别人的恋爱观带跑偏","偶尔主动表达在乎，让 TA 也吃颗定心丸","把你的松弛分一点给身边正在内耗的朋友"]},
+];
+
+const LEVELS = [
+ {max:34, name:"低压松弛区"},
+ {max:54, name:"轻微紧绷区"},
+ {max:74, name:"明显上头区"},
+ {max:100, name:"满格报警区"},
+];
+
+const $ = id => document.getElementById(id);
+let cur = 0, answers = new Array(Q.length).fill(null);
+
+// 开始页类型预览
+$("typeGrid").innerHTML = TYPES.map(t =>
+  `<div>${t.name}<small>${t.quote.replace(/[“”]/g,"")}</small></div>`).join("");
+
+function show(id){
+  ["start","quiz","result"].forEach(s => $(s).hidden = s !== id);
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  const item = Q[cur];
+  $("prog").style.width = (cur / Q.length * 100) + "%";
+  $("qno").textContent = `第 ${cur+1} / ${Q.length} 题`;
+  $("qdim").textContent = DIMS[item.d].name;
+  $("qtext").textContent = item.q;
+  $("backBtn").style.visibility = cur === 0 ? "hidden" : "visible";
+  $("opts").innerHTML = item.o.map((o,i) =>
+    `<button class="opt${answers[cur]===o[1]?" sel":""}" data-v="${o[1]}"><span class="k">${"ABCD"[i]}</span>${o[0]}</button>`).join("");
+  document.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    answers[cur] = Number(b.dataset.v);
+    b.classList.add("sel");
+    setTimeout(() => {
+      if (cur < Q.length - 1) { cur++; renderQ(); }
+      else finish();
+    }, 180);
+  }));
+}
+$("startBtn").addEventListener("click", () => { cur = 0; answers.fill(null); show("quiz"); renderQ(); });
+$("backBtn").addEventListener("click", () => { if (cur > 0) { cur--; renderQ(); } });
+$("againBtn").addEventListener("click", () => show("start"));
+
+function finish(){
+  const dimSum = DIMS.map((_,d) =>
+    Q.reduce((s,item,i) => item.d === d ? s + (answers[i] ?? 0) : s, 0));
+  const dimScore = dimSum.map(s => Math.round(s / 12 * 100));
+  const total = Math.round(dimScore.reduce((a,b)=>a+b,0) / DIMS.length);
+  const level = LEVELS.find(l => total <= l.max).name;
+
+  let type;
+  if (total < 35) type = TYPES.find(t => t.key === "chill");
+  else if (dimScore.every(s => s >= 58)) type = TYPES.find(t => t.key === "allhigh");
+  else {
+    const top = dimScore.indexOf(Math.max(...dimScore));
+    type = TYPES.find(t => t.dim === top);
+  }
+
+  $("rScore").textContent = total;
+  $("rLevel").textContent = level;
+  $("rType").textContent = type.name;
+  $("rQuote").textContent = type.quote;
+  $("dims").innerHTML = DIMS.map((d,i) => `
+    <div class="dim">
+      <div class="row"><b>${d.name}</b><span>${dimScore[i]}</span></div>
+      <div class="track"><i style="width:${dimScore[i]}%"></i></div>
+      <small>${d.desc}</small>
+    </div>`).join("");
+  $("rProfile").innerHTML = type.profile.map(p => `<p>${p}</p>`).join("");
+  $("rPartner").innerHTML = `<p>${type.partner}</p>`;
+  $("rActions").innerHTML = type.actions.map(a => `<li>${a}</li>`).join("");
+  show("result");
+}
+
+// 示例预览：?demo=high|mid|low 直接看结果页（做图/自查用）
+const demo = new URLSearchParams(location.search).get("demo");
+if (demo) {
+  const presets = {
+    high:[3,2,3,2, 3,2,3,2, 2,3,2,3, 2,3,2,2, 1,2,1,2, 3,3,2,3],
+    mid: [2,1,2,1, 1,2,1,1, 2,1,1,2, 3,2,3,2, 1,1,2,1, 2,2,1,2],
+    low: [0,1,0,0, 0,0,1,0, 0,0,0,1, 0,1,0,0, 0,0,1,0, 1,0,0,0],
+  };
+  if (presets[demo]) { answers = presets[demo].slice(); finish(); }
+}
+</script>
+</body>
+</html>
