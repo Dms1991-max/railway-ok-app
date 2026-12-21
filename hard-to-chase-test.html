@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>难追指数测试｜在异性眼里你有多难追</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#f3ddd6 0%,#eecfc6 55%,#e3bcb2 100%);color:#4a2f28;min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+  .kicker{letter-spacing:.35em;font-size:11px;color:#a97668;text-transform:uppercase;text-align:center}
+  .mark{text-align:center;font-size:30px;margin-top:14px;color:#b98a7a}
+  .card{background:#fffaf6;border-radius:18px;padding:34px 26px;margin-top:18px;box-shadow:0 18px 44px rgba(120,60,45,.20)}
+  h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:32px;line-height:1.35;font-weight:700;color:#4a2f28}
+  h1 .thin{display:block;font-size:19px;font-weight:400;color:#96705f;margin-top:10px;line-height:1.6}
+  .lead{margin-top:18px;font-size:15px;line-height:1.85;color:#6d4a3e}
+  .meta{display:flex;gap:10px;margin-top:22px}
+  .meta span{flex:1;text-align:center;border:1px solid #ecd2c8;border-radius:999px;padding:9px 0;font-size:13px;color:#8a5f4f;background:#fff}
+  .notice{margin-top:22px;background:#faeee8;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#96705f}
+  input[type=text]{width:100%;margin-top:24px;padding:15px 16px;font-size:16px;border:1.5px solid #e3c4b8;border-radius:12px;background:#fff;color:#4a2f28;outline:none;text-align:center;letter-spacing:.2em}
+  input[type=text]:focus{border-color:#c47a6d}
+  .btn{display:block;width:100%;margin-top:16px;padding:16px;font-size:16px;font-weight:600;border:none;border-radius:12px;background:linear-gradient(90deg,#c47a6d,#d99a86);color:#fff;cursor:pointer;letter-spacing:.12em}
+  .btn:active{opacity:.88}
+  .btn.ghost{background:transparent;color:#96705f;border:1.5px solid #e3c4b8}
+  .err{margin-top:12px;text-align:center;font-size:13px;color:#b04a4a;min-height:18px}
+  .progress{height:5px;background:rgba(255,255,255,.45);border-radius:99px;overflow:hidden;margin-top:26px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#d99a86,#c47a6d);border-radius:99px;transition:width .35s}
+  .qcount{margin-top:14px;font-size:12px;letter-spacing:.25em;color:#a97668;text-align:center}
+  .qtext{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:21px;line-height:1.65;font-weight:700;color:#4a2f28}
+  .qhint{margin-top:10px;font-size:13px;color:#b08a7a;line-height:1.7}
+  .opts{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+  .opt{text-align:left;padding:16px 18px;font-size:15px;line-height:1.6;border:1.5px solid #ecd2c8;border-radius:14px;background:#fff;color:#5d3d33;cursor:pointer}
+  .opt:active{border-color:#c47a6d;background:#fdf1ec}
+  .back{margin-top:20px;background:none;border:none;font-size:13px;color:#b08a7a;cursor:pointer;padding:6px 2px}
+  .score-num{font-family:"Noto Serif CJK SC",serif;font-size:76px;font-weight:700;line-height:1;color:#c47a6d}
+  .score-lab{font-size:12px;letter-spacing:.3em;color:#b08a7a;margin-top:8px}
+  .band{font-family:"Noto Serif CJK SC",serif;font-size:26px;font-weight:700;margin-top:22px;line-height:1.5;color:#4a2f28}
+  .quote{margin-top:10px;font-size:15px;color:#c47a6d;font-family:"Noto Serif CJK SC",serif}
+  .band-desc{margin-top:14px;font-size:14.5px;line-height:1.9;color:#6d4a3e}
+  .dims{margin-top:26px;display:flex;flex-direction:column;gap:18px}
+  .dim-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#5d3d33}
+  .dim-head b{color:#c47a6d;font-weight:600}
+  .bar{height:8px;background:#f3e2da;border-radius:99px;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#e0ac9c,#c47a6d);border-radius:99px}
+  .dim-note{margin-top:7px;font-size:13px;line-height:1.75;color:#96705f}
+  .advice{margin-top:28px;border-top:1px solid #f0ddd4;padding-top:22px}
+  .advice h3{font-size:15px;letter-spacing:.15em;color:#c47a6d}
+  .advice li{margin:14px 0 0 20px;font-size:14.5px;line-height:1.85;color:#6d4a3e}
+  #poster{width:100%;border-radius:14px;margin-top:24px;display:none;box-shadow:0 10px 30px rgba(120,60,45,.28)}
+  .foot{margin-top:26px;text-align:center;font-size:12px;line-height:1.9;color:#b08a7a}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Hard To Chase Index</div>
+  <div class="mark">✿</div>
+
+  <section id="screen-home" class="card">
+    <h1>难追指数测试<span class="thin">在异性眼里，你有多难追？24道恋爱情境题，测出你的恋爱门槛和原型。</span></h1>
+    <p class="lead">凭你平时的真实反应作答，别选「理想中的自己」。答完给你难追指数、八种恋爱原型里的一种，还有五个维度的拆解。结果卡可以保存，晒给闺蜜对一对。</p>
+    <div class="meta"><span>24 题</span><span>8 种原型</span><span>约 3 分钟</span></div>
+    <div class="notice">先说清：这是趣味测试，测的是你的相处风格，仅供参考，<b>不代表他人对你的真实看法</b>。难追不等于不好，好接近也不等于随便，每种原型都有自己的魅力。</div>
+    <input type="text" id="code" placeholder="输入口令开始" autocomplete="off">
+    <button class="btn" id="btn-start">开始测试</button>
+    <div class="err" id="code-err"></div>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="progress"><i id="prog-bar" style="width:0%"></i></div>
+    <div class="qcount" id="q-count"></div>
+    <div class="card">
+      <div class="qtext" id="q-text"></div>
+      <div class="qhint">按你一贯的真实反应选，选最接近的那一个。</div>
+      <div class="opts" id="q-opts"></div>
+      <button class="back" id="btn-back">← 上一题</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <div class="score-num" id="r-score">0</div>
+      <div class="score-lab">难 追 指 数 / 100</div>
+      <div class="band" id="r-band"></div>
+      <div class="quote" id="r-quote"></div>
+      <p class="band-desc" id="r-desc"></p>
+      <div class="dims" id="r-dims"></div>
+      <div class="advice">
+        <h3>适合你的相处方式</h3>
+        <ol id="r-advice"></ol>
+      </div>
+      <div class="notice">提醒：本结果基于你的主观作答，是趣味测试、仅供参考，不代表他人对你的真实看法。原型没有高下，知道自己是什么样的人，比迎合别人更重要。</div>
+      <img id="poster" alt="结果海报">
+      <button class="btn" id="btn-poster">生成结果海报</button>
+      <button class="btn ghost" id="btn-again">重新测一次</button>
+    </div>
+    <div class="foot">难追指数测试 · 趣味测试，仅供参考<br>不代表他人真实看法</div>
+  </section>
+</div>
+
+<script>
+var ACCESS_CODE = "门槛不高"; /* 演示口令，正式上架前改成专属口令 */
+
+var DIMS = [
+  {name:"边界感", note:function(s){return s<30?"你很好接近，亲近感来得快，记得给自己留一点筛选的余地。":s<60?"你亲和但有分寸，熟了才慢慢放开。":"你的边界很清晰，不是谁都能走近，这份清醒很珍贵。";}},
+  {name:"慢热程度", note:function(s){return s<30?"你心动来得快，喜欢就想靠近，热烈又直接。":s<60?"你升温有自己的节奏，不急也不拖。":"你慢热又谨慎，要相处够久才肯交心。";}},
+  {name:"表达主动性", note:function(s){return s<30?"你习惯等对方先开口，心意多半藏在心里。":s<60?"你会给信号，但不会把话说太满。":"你表达直接，喜欢就争取，不玩猜谜游戏。";}},
+  {name:"情绪稳定", note:function(s){return s<30?"你的情绪容易被对方牵动，在意得很明显。":s<60?"你大多稳得住，偶尔也会小小内耗。":"你情绪很稳，不内耗不查岗，相处起来让人安心。";}},
+  {name:"神秘感", note:function(s){return s<30?"你坦坦荡荡，喜欢的人一眼就能看懂你。":s<60?"你有自己的小世界，越相处越有新发现。":"你自带神秘感，越难看透，越让人想靠近。";}}
+];
+
+/* d=维度序号（0边界 1慢热 2主动 3情绪稳定 4神秘），选项按该维度由低到高 */
+var QUESTIONS = [
+{d:0,q:"陌生人搭讪要微信，你一般？",o:["聊得来就直接给","看顺眼才给，不顺眼婉拒","大多婉拒，顶多加个群","基本不给，陌生人免谈"]},
+{d:1,q:"喜欢上一个人，你多久能确认自己的心意？",o:["一见钟情，几天就上头","相处几周，心里就有数了","要相处几个月才敢确定","观察很久很久，才肯承认喜欢"]},
+{d:2,q:"对一个人有好感，你会主动发消息吗？",o:["不会，等对方先找我","偶尔找个话题试探一下","经常主动聊，不藏着","直接约见面，行动派"]},
+{d:3,q:"对方回消息很慢，你会？",o:["胡思乱想，盯着手机等","有点在意，忍不住多看几眼","该干嘛干嘛，想起来再看","完全不内耗，相信他忙完会回"]},
+{d:4,q:"你的朋友圈一般发什么？",o:["什么都发，日常全公开","经常发生活日常","偶尔发，挑着发","几乎不发，别人看不透我"]},
+{d:0,q:"暧昧对象深夜约你单独出来，你？",o:["马上赴约，夜晚更浪漫","看心情和对他的感觉","白天可以，深夜就算了","没确定关系，不单独深夜见"]},
+{d:1,q:"约会几次，牵手对你来说才自然？",o:["第一次有感觉就可以","两三次，熟一点就行","相处久了、确定心意之后","确定关系之后才行"]},
+{d:2,q:"表达喜欢，你是哪种方式？",o:["藏在心里，靠对方猜","给点暗示，看他懂不懂","明显偏爱，明眼人都看得出","直接说出口，不绕弯子"]},
+{d:3,q:"约好的见面被对方临时取消，你？",o:["情绪一下子崩了","失落一整天，提不起劲","理解他，改个时间就好","平静安排自己的事，不受影响"]},
+{d:4,q:"刚认识的人，你会聊自己的私事吗？",o:["掏心掏肺，什么都说","聊得投机就说很多","慢慢透露，看对方靠不靠谱","很少说私事，先观察"]},
+{d:0,q:"对方想看你的手机，你？",o:["随便看，没什么好藏的","偶尔可以，别翻太细","不太舒服，会婉拒","手机是禁区，谁都不给看"]},
+{d:1,q:"和喜欢的人聊天，你上头的速度？",o:["很快，恨不得天天聊到深夜","慢慢升温，越聊越想聊","保持节奏，不黏人","很久才放开聊心里话"]},
+{d:2,q:"约会去哪、做什么，通常谁安排？",o:["等对方安排，我跟着走","我提想法，他来定","我主动定地点和时间","全程策划，还准备小惊喜"]},
+{d:3,q:"被对方误会了，你第一反应？",o:["急着解释，委屈得想哭","心里委屈，但会慢慢说清","冷静把事情讲清楚","先听他说完，再平静回应"]},
+{d:4,q:"你的情绪，别人容易看出来吗？",o:["全写在脸上，一眼看穿","熟人看得出来","不太显露，要细看","没人猜得到我在想什么"]},
+{d:0,q:"刚认识不久，对方就有肢体接触（搭肩、拉手），你？",o:["不介意，亲近一点挺好","轻微的可以，过了会躲","会不自觉躲开，保持距离","明确保持距离，熟了再说"]},
+{d:1,q:"对方认识没多久就表白，你？",o:["高兴，喜欢就答应","认真考虑一下再答复","觉得太快，先相处看看","直接被吓退，觉得他不靠谱"]},
+{d:2,q:"吵架冷战之后，通常谁先开口？",o:["等对方来哄我","暗示一下想和好","我主动沟通，把话说开","我先低头抱抱，吵架不过夜"]},
+{d:3,q:"恋爱里吵架，你是哪种状态？",o:["冷战、拉黑，情绪上头","会说狠话，事后后悔","就事论事，不翻旧账","先冷静，再一起解决问题"]},
+{d:4,q:"你的生活圈子，对方容易走进来吗？",o:["很容易，我的朋友就是他的朋友","很快就带他见朋友","慢慢介绍，一步步来","圈子很独立，很难真正进入"]},
+{d:0,q:"对方天天要求你报备行程，你？",o:["喜欢被管，有安全感","偶尔报备可以，别太频繁","会觉得烦，把话说清楚","受不了，直接对他降温"]},
+{d:1,q:"进入一段关系，你的节奏是？",o:["喜欢就冲，不想错过","顺其自然，水到渠成","一步步来，确认了再推进","必须看清人品三观，才肯开始"]},
+{d:2,q:"喜欢的人和东西，你争取的劲头？",o:["随缘，得不到就算了","试一下，不行就放手","认真争取，不轻易放弃","全力以赴，不留遗憾"]},
+{d:3,q:"对方和异性正常来往，你？",o:["吃醋，会忍不住查岗","心里不舒服，但不说","信任他，但要有边界","完全信任，不内耗"]}
+];
+
+/* 原型：proto 为五维画像（边界/慢热/主动/情绪稳定/神秘），按距离最近匹配 */
+var TYPES = [
+  {name:"清醒独立型", proto:[85,55,35,80,50], quote:"「不是难追，是我的门只为对的人开。」",
+   desc:"你的恋爱门槛不低，难追指数偏高。在异性眼里，你清醒、有主见、不黏人，谁想走近你都得先拿出诚意和耐心。你的好感从不廉价，一旦认定却很长情。",
+   advice:["保持你的筛选标准，能通过的人质量不会差。","偶尔给对的人一点明确信号，别让他猜到放弃。","适合你的，是尊重你边界、情绪稳定、愿意慢慢来的人。"]},
+  {name:"温柔治愈型", proto:[50,40,60,90,35], quote:"「和我在一起，像被春天抱了一下。」",
+   desc:"你不算难追，难的是让人舍得离开。在异性眼里，你温柔、好相处、情绪稳定，相处起来如沐春风。你的门槛不在距离，而在对方值不值得你这份好。",
+   advice:["温柔的同时守住底线，别把好脾气用在不珍惜的人身上。","你的治愈感是稀缺品，值得被认真对待。","适合你的，是懂感恩、会回应、同样温柔的人。"]},
+  {name:"浪漫理想型", proto:[40,20,85,40,55], quote:"「我要的不是凑合，是心动。」",
+   desc:"你对爱情有画面感，心动来得快，表达也热烈。在异性眼里，你浪漫、鲜活、敢爱敢恨，追你不难，难的是跟上你对感情的期待。平淡的凑合，入不了你的眼。",
+   advice:["心动时也留三分清醒，看对方行动，别只看氛围。","把浪漫留给双向奔赴的人，单方面的仪式感最耗人。","适合你的，是愿意花心思、懂浪漫也懂踏实的人。"]},
+  {name:"慢热观察型", proto:[65,90,30,65,55], quote:"「我走得很慢，但每一步都算数。」",
+   desc:"你是典型的慢热，难追指数偏高。在异性眼里，你安静、谨慎、不轻易交心，很多人追到一半就放弃了。但你一旦打开心门，感情比谁都稳、都深。",
+   advice:["慢热没问题，记得给坚持的人一点回馈信号。","别因为怕受伤就把所有人都挡在门外，留一道缝。","适合你的，是有耐心、不逼你、愿意陪你慢慢熟的人。"]},
+  {name:"直球热烈型", proto:[35,20,85,45,25], quote:"「喜欢就说，错过比拒绝更遗憾。」",
+   desc:"你一点都不难追，因为你根本不玩猜谜。在异性眼里，你坦荡、热烈、敢主动，喜欢谁一目了然。你的魅力在真实，和你在一起不用猜来猜去，痛快得很。",
+   advice:["直球是优点，但也要看对方接不接得住，别一头热。","热烈之外留一点自己的生活，吸引力更持久。","适合你的，是同样坦荡、回应热烈、不吊着你的人。"]},
+  {name:"神秘氛围型", proto:[65,60,40,60,90], quote:"「你越看不透我，越想走近我。」",
+   desc:"你自带神秘感，难追指数不低。在异性眼里，你安静、有距离感、像一本翻不完的书。你的心事不轻易示人，正是这份留白，让人越追越上头。",
+   advice:["神秘感是吸引力，但对对的人要慢慢打开。","别用沉默考验真心，重要的话还是要说出口。","适合你的，是好奇你、尊重你、愿意花时间读懂你的人。"]},
+  {name:"理性克制型", proto:[75,50,45,90,45], quote:"「我的心动，经过大脑批准。」",
+   desc:"你的恋爱门槛偏高，难追指数靠前。在异性眼里，你理性、克制、情绪稳定，从不因为一时上头就乱了阵脚。能让你心动的人，一定是三观和人品都过关的。",
+   advice:["理性筛选是对的，偶尔也允许自己感性一次。","把你的标准说清楚，省得不合适的人浪费彼此时间。","适合你的，是靠谱、有规划、情绪同样稳定的人。"]},
+  {name:"柔软亲和型", proto:[20,35,65,80,15], quote:"「靠近我很容易，留住我靠真心。」",
+   desc:"你很好接近，难追指数偏低。在异性眼里，你柔软、亲和、没什么架子，和你聊天没有压力。你的门开着，但能走进心里的人，靠的不是套路，是真心和长情。",
+   advice:["亲和不等于没门槛，学会对不合适的人说不。","你的好要留给珍惜的人，别谁来都给。","适合你的，是温柔体贴、护着你、让你安心的人。"]}
+];
+
+var answers = new Array(QUESTIONS.length).fill(null);
+var cur = 0;
+
+function $(id){return document.getElementById(id);}
+function show(id){
+  ["screen-home","screen-quiz","screen-result"].forEach(function(s){$(s).classList.toggle("hidden", s!==id);});
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  var q = QUESTIONS[cur];
+  $("q-count").textContent = "第 " + (cur+1) + " / " + QUESTIONS.length + " 题";
+  $("prog-bar").style.width = (cur/QUESTIONS.length*100) + "%";
+  $("q-text").textContent = q.q;
+  var box = $("q-opts"); box.innerHTML = "";
+  q.o.forEach(function(text, i){
+    var b = document.createElement("button");
+    b.className = "opt"; b.textContent = text;
+    b.onclick = function(){
+      answers[cur] = i;
+      if(cur < QUESTIONS.length-1){ cur++; renderQ(); }
+      else { finish(); }
+    };
+    box.appendChild(b);
+  });
+  $("btn-back").style.visibility = cur===0 ? "hidden" : "visible";
+}
+function compute(ans){
+  var dimSum=[0,0,0,0,0], dimCnt=[0,0,0,0,0];
+  QUESTIONS.forEach(function(q,i){
+    var v = ans[i]===null?0:ans[i];
+    dimSum[q.d]+=v; dimCnt[q.d]++;
+  });
+  var dimScores = dimSum.map(function(s,i){return Math.round(s/(dimCnt[i]*3)*100);});
+  var score = Math.round(dimScores[0]*0.25 + dimScores[1]*0.25 + (100-dimScores[2])*0.25 + dimScores[3]*0.10 + dimScores[4]*0.15);
+  var best=null, bestDist=1e9;
+  TYPES.forEach(function(t){
+    var dist=0;
+    for(var i=0;i<5;i++){var diff=dimScores[i]-t.proto[i]; dist+=diff*diff;}
+    dist=Math.sqrt(dist);
+    if(dist<bestDist){bestDist=dist;best=t;}
+  });
+  var match = Math.max(72, Math.min(98, Math.round(100-bestDist*0.55)));
+  return {score:score, dimScores:dimScores, type:best, match:match};
+}
+function finish(){
+  var r = compute(answers);
+  $("r-score").textContent = r.score;
+  $("r-band").textContent = r.type.name + " · 匹配度 " + r.match + "%";
+  $("r-quote").textContent = r.type.quote;
+  $("r-desc").textContent = r.type.desc;
+  var dimsBox = $("r-dims"); dimsBox.innerHTML="";
+  DIMS.forEach(function(d,i){
+    var div=document.createElement("div");
+    div.innerHTML = '<div class="dim-head"><span>'+d.name+'</span><b>'+r.dimScores[i]+'</b></div>'+
+      '<div class="bar"><i style="width:'+r.dimScores[i]+'%"></i></div>'+
+      '<div class="dim-note">'+d.note(r.dimScores[i])+'</div>';
+    dimsBox.appendChild(div);
+  });
+  var adv=$("r-advice"); adv.innerHTML="";
+  r.type.advice.forEach(function(a){var li=document.createElement("li");li.textContent=a;adv.appendChild(li);});
+  window._result=r;
+  $("poster").style.display="none";
+  show("screen-result");
+}
+function drawPoster(){
+  var r=window._result; if(!r) return;
+  var c=document.createElement("canvas"); c.width=1080; c.height=1440;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,0,1440);
+  g.addColorStop(0,"#f3ddd6"); g.addColorStop(.55,"#eecfc6"); g.addColorStop(1,"#e3bcb2");
+  x.fillStyle=g; x.fillRect(0,0,1080,1440);
+  /* 装饰圆 */
+  x.fillStyle="rgba(255,250,246,.55)";
+  [[150,180,90],[940,140,120],[980,1250,140],[90,1300,80]].forEach(function(p){
+    x.beginPath(); x.arc(p[0],p[1],p[2],0,7); x.fill();
+  });
+  x.fillStyle="#c47a6d"; x.font="44px serif"; x.textAlign="center";
+  x.fillText("✿",540,150);
+  /* 白卡 */
+  x.fillStyle="#fffaf6";
+  x.beginPath(); x.roundRect(70,210,940,1060,36); x.fill();
+  x.fillStyle="#b08a7a"; x.font="30px sans-serif";
+  x.fillText("难 追 指 数 测 试",540,320);
+  x.fillStyle="#c47a6d"; x.font="bold 190px serif";
+  x.fillText(r.score,540,530);
+  x.fillStyle="#b08a7a"; x.font="30px sans-serif";
+  x.fillText("难追指数 / 100",540,590);
+  x.fillStyle="#4a2f28"; x.font="bold 58px serif";
+  x.fillText(r.type.name,540,690);
+  x.fillStyle="#c47a6d"; x.font="32px serif";
+  x.fillText(r.type.quote,540,752);
+  x.fillStyle="#96705f"; x.font="30px sans-serif";
+  x.fillText("原型匹配度 " + r.match + "%",540,812);
+  var y=890;
+  x.textAlign="left";
+  DIMS.forEach(function(d,i){
+    x.fillStyle="#5d3d33"; x.font="32px sans-serif";
+    x.fillText(d.name,150,y);
+    x.textAlign="right"; x.fillStyle="#c47a6d";
+    x.fillText(r.dimScores[i],930,y); x.textAlign="left";
+    x.fillStyle="#f3e2da"; x.beginPath(); x.roundRect(150,y+18,780,16,8); x.fill();
+    x.fillStyle="#c47a6d"; x.beginPath(); x.roundRect(150,y+18,780*r.dimScores[i]/100,16,8); x.fill();
+    y+=72;
+  });
+  x.textAlign="center"; x.fillStyle="#a97668"; x.font="27px sans-serif";
+  x.fillText("趣味测试 · 仅供参考 · 不代表他人真实看法",540,1360);
+  var img=$("poster");
+  img.src=c.toDataURL("image/png");
+  img.style.display="block";
+  $("btn-poster").textContent="长按上方海报保存";
+}
+$("btn-start").onclick=function(){
+  if($("code").value.trim()!==ACCESS_CODE){$("code-err").textContent="口令不对，检查一下自动发货消息里的口令。";return;}
+  $("code-err").textContent="";
+  cur=0; show("screen-quiz"); renderQ();
+};
+$("btn-back").onclick=function(){ if(cur>0){cur--;renderQ();} };
+$("btn-poster").onclick=drawPoster;
+$("btn-again").onclick=function(){
+  answers=new Array(QUESTIONS.length).fill(null); cur=0;
+  show("screen-quiz"); renderQ();
+};
+</script>
+</body>
+</html>
