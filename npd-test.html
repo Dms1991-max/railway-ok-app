@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>恋爱红旗自查｜他是自恋型伴侣吗</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;background:#2e3444;color:#232838;min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+  .kicker{letter-spacing:.35em;font-size:11px;color:#a9b2c8;text-transform:uppercase;text-align:center}
+  .card{background:#f7f7f5;border-radius:18px;padding:34px 26px;margin-top:22px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+  h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:32px;line-height:1.35;font-weight:700;color:#232838}
+  h1 .thin{display:block;font-size:19px;font-weight:400;color:#6b7386;margin-top:10px;line-height:1.6}
+  .lead{margin-top:18px;font-size:15px;line-height:1.85;color:#454c5e}
+  .meta{display:flex;gap:10px;margin-top:22px}
+  .meta span{flex:1;text-align:center;border:1px solid #d8dbe3;border-radius:999px;padding:9px 0;font-size:13px;color:#454c5e;background:#fff}
+  .notice{margin-top:22px;background:#eceef3;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#5b6376}
+  input[type=text]{width:100%;margin-top:24px;padding:15px 16px;font-size:16px;border:1.5px solid #cfd4df;border-radius:12px;background:#fff;color:#232838;outline:none;text-align:center;letter-spacing:.2em}
+  input[type=text]:focus{border-color:#7d86a3}
+  .btn{display:block;width:100%;margin-top:16px;padding:16px;font-size:16px;font-weight:600;border:none;border-radius:12px;background:#39415a;color:#f2f3f7;cursor:pointer;letter-spacing:.12em}
+  .btn:active{background:#2c3349}
+  .btn.ghost{background:transparent;color:#5b6376;border:1.5px solid #cfd4df}
+  .err{margin-top:12px;text-align:center;font-size:13px;color:#a2544f;min-height:18px}
+  .progress{height:5px;background:#454e68;border-radius:99px;overflow:hidden;margin-top:26px}
+  .progress i{display:block;height:100%;background:#c9cede;border-radius:99px;transition:width .35s}
+  .qcount{margin-top:14px;font-size:12px;letter-spacing:.25em;color:#a9b2c8;text-align:center}
+  .qtext{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:21px;line-height:1.65;font-weight:700}
+  .qhint{margin-top:10px;font-size:13px;color:#8a91a5;line-height:1.7}
+  .opts{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+  .opt{text-align:left;padding:16px 18px;font-size:15px;line-height:1.6;border:1.5px solid #d8dbe3;border-radius:14px;background:#fff;color:#333a4d;cursor:pointer}
+  .opt:active{border-color:#7d86a3;background:#eef0f5}
+  .back{margin-top:20px;background:none;border:none;font-size:13px;color:#8a91a5;cursor:pointer;padding:6px 2px}
+  .score-num{font-family:"Noto Serif CJK SC",serif;font-size:76px;font-weight:700;line-height:1;color:#39415a}
+  .score-lab{font-size:12px;letter-spacing:.3em;color:#8a91a5;margin-top:8px}
+  .band{font-family:"Noto Serif CJK SC",serif;font-size:24px;font-weight:700;margin-top:20px;line-height:1.5}
+  .band-desc{margin-top:12px;font-size:14.5px;line-height:1.9;color:#454c5e}
+  .dims{margin-top:26px;display:flex;flex-direction:column;gap:18px}
+  .dim-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#333a4d}
+  .dim-head b{color:#7d86a3;font-weight:600}
+  .bar{height:8px;background:#e3e6ec;border-radius:99px;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#8b94b3,#5d688a);border-radius:99px}
+  .dim-note{margin-top:7px;font-size:13px;line-height:1.75;color:#6b7386}
+  .advice{margin-top:28px;border-top:1px solid #e0e3ea;padding-top:22px}
+  .advice h3{font-size:15px;letter-spacing:.15em;color:#39415a}
+  .advice li{margin:14px 0 0 20px;font-size:14.5px;line-height:1.85;color:#454c5e}
+  #poster{width:100%;border-radius:14px;margin-top:24px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .foot{margin-top:26px;text-align:center;font-size:12px;line-height:1.9;color:#8f97ad}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Relationship Red-Flag Check</div>
+
+  <!-- 首页 / 口令 -->
+  <section id="screen-home" class="card">
+    <h1>恋爱红旗自查<span class="thin">他是自恋型伴侣吗？24道相处小题，看看这段关系里红旗多不多。</span></h1>
+    <p class="lead">凭你平时观察到的相处细节作答就行，不用猜他心里怎么想。答完会给你一个红旗指数和五个维度的拆解，帮你把「总觉得哪里不对」落到具体行为上。</p>
+    <div class="meta"><span>24 题</span><span>5 个维度</span><span>约 3 分钟</span></div>
+    <div class="notice">先说清：这是趣味自查，测的是你观察到的相处行为，仅供参考，<b>不构成心理或医学诊断</b>，也不能替代专业评估。任何人格障碍的判断都需要专业人士当面评估，不要拿结果给对方「确诊」。</div>
+    <input type="text" id="code" placeholder="输入口令开始" autocomplete="off">
+    <button class="btn" id="btn-start">开始自查</button>
+    <div class="err" id="code-err"></div>
+  </section>
+
+  <!-- 答题 -->
+  <section id="screen-quiz" class="hidden">
+    <div class="progress"><i id="prog-bar" style="width:0%"></i></div>
+    <div class="qcount" id="q-count"></div>
+    <div class="card">
+      <div class="qtext" id="q-text"></div>
+      <div class="qhint">按最近几个月的真实相处选，选最接近的那一个。</div>
+      <div class="opts" id="q-opts"></div>
+      <button class="back" id="btn-back">← 上一题</button>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <div class="score-num" id="r-score">0</div>
+      <div class="score-lab">红 旗 指 数 / 100</div>
+      <div class="band" id="r-band"></div>
+      <p class="band-desc" id="r-desc"></p>
+      <div class="dims" id="r-dims"></div>
+      <div class="advice">
+        <h3>接下来可以做的三件事</h3>
+        <ol id="r-advice"></ol>
+      </div>
+      <div class="notice">提醒：本结果基于你的主观作答，是趣味自查、仅供参考，不构成心理或医学诊断，不能替代专业评估。如果你在这段关系里长期感到害怕、被控制或被贬低，请优先照顾自己的安全，和信任的朋友家人聊聊，必要时寻求心理咨询等专业支持。</div>
+      <img id="poster" alt="结果海报">
+      <button class="btn" id="btn-poster">生成结果海报</button>
+      <button class="btn ghost" id="btn-again">重新测一次</button>
+    </div>
+    <div class="foot">恋爱红旗自查 · 趣味自查，仅供参考<br>不构成心理或医学诊断</div>
+  </section>
+</div>
+
+<script>
+var ACCESS_CODE = "看清红旗"; 
+
+var DIMS = [
+  {name:"优越感与贬低", note:function(s){return s<30?"他不太靠贬低你来抬高自己，这点挺难得。":s<60?"偶尔有居高临下的时刻，留意是不是只在吵架时出现。":"贬低和优越感出现得偏频繁，长期下来会磨掉你的自信。";}},
+  {name:"听不见你的感受", note:function(s){return s<30?"你难过时他大多接得住，共情这一块没什么大问题。":s<60?"他对你的情绪时接时不接，你可能经常要自己消化。":"你的感受经常被跳过或反过来要你安慰他，这是很耗人的信号。";}},
+  {name:"操控与让你自我怀疑", note:function(s){return s<30?"他不太扭曲事实，你对自己的判断还算站得稳。":s<60?"偶尔出现让你怀疑记忆的对话，建议把重要约定留个文字记录。":"让你反复怀疑自己记错、想多，是操控型相处的典型手法，要当回事。";}},
+  {name:"边界被侵犯", note:function(s){return s<30?"你的时间、社交和隐私基本被尊重。":s<60?"边界偶尔被推着走，你说「不」的时候他不总是痛快接受。":"你的社交、隐私或决定权被管得偏多，这不叫在乎，叫控制。";}},
+  {name:"冷暴力与情绪惩罚", note:function(s){return s<30?"闹别扭也能好好收场，不拿沉默当武器。":s<60?"冷处理偶尔出现，事后能不能真正谈开是关键。":"用冷暴力、翻旧账来惩罚你，是关系里很伤人的模式。";}}
+];
+
+/* d=维度序号，o=选项（分值0-3依次递增） */
+var QUESTIONS = [
+{d:0,q:"你升职、考试通过或者被夸了，他的第一反应通常是？",o:["真心替你高兴，还会张罗庆祝","嘴上恭喜，话题很快转到他自己身上","淡淡的，还会挑一句「这也没什么难的」","泼冷水甚至阴阳怪气，你的高兴当场凉一半"]},
+{d:1,q:"你哭着跟他说一件难过的事，他一般怎么做？",o:["放下手机听你说完，先安慰再想办法","听一会儿，开始讲他自己的烦恼","说「你想太多了」「这点事至于吗」","不耐烦、走开，或者最后变成你反过来哄他"]},
+{d:2,q:"你们对同一件事的记忆对不上时，他会？",o:["一起对细节，谁记错了谁认","坚持他记得对，但也不深究","很肯定地说「我从来没说过这话」，让你开始怀疑自己","反咬你记性差、情绪化，逼你道歉才罢休"]},
+{d:3,q:"你想单独和朋友出去玩，他什么态度？",o:["没问题，玩得开心，回来还问你吃了啥","有点不高兴，但不会拦你","阴阳怪气，或者非要跟着去、频繁查岗","直接不许，或者事后冷脸好几天让你不敢再提"]},
+{d:4,q:"吵完架之后，通常怎么收场？",o:["冷静下来把事说开，该道歉的道歉","他先低头或你先低头，但问题能谈","他冷处理一两天，你主动哄了才恢复正常","冷暴力拉满，你不认错、不求和，他能一直晾着你"]},
+{d:0,q:"在朋友或家人面前，他怎么介绍、评价你？",o:["自然大方，夸你也夸得具体","开玩笑式损你几句，点到为止","当众挑你的毛病，拿你的糗事当笑料","当众贬低你，你难堪了他还觉得你开不起玩笑"]},
+{d:1,q:"你说「你刚才那句话让我很不舒服」，他怎么回？",o:["停下来问你哪句，认真听完会改","解释他的本意，但也承认你难受","「我开玩笑的，你也太敏感了」","翻脸说你找事，最后变成你向他道歉"]},
+{d:2,q:"他做错了事被你指出，他的道歉通常长什么样？",o:["具体承认错在哪，下次真的改","道歉了，但总要带一句「你也有问题」","「行行行都是我的错」式敷衍道歉","从不道歉，反过来数落你一堆不是"]},
+{d:3,q:"你的手机、聊天记录、定位，他是什么态度？",o:["互不干涉，信任为主","偶尔好奇瞄一眼，不强求","要求看手机或共享定位，不给就闹","随时查岗翻记录，你删聊天都要解释半天"]},
+{d:4,q:"你没按他的意思做（比如穿了件他不喜欢的衣服），他会？",o:["提一句看法，最终尊重你","嘟囔两句也就过去了","摆脸色、说话带刺，让你自己改掉","大发脾气或冷战，直到你按他的来为止"]},
+{d:0,q:"聊到他的工作、成就、见识时，他的状态是？",o:["正常分享，也愿意听你说","有点爱显摆，但不压人","总要压别人一头，贬低同行、朋友来抬自己","全世界都不如他，你的意见基本不值一提"]},
+{d:1,q:"你生病或者状态很差的时候，他照顾你吗？",o:["会照顾，还会主动分担家务","问一句好点没，实际帮忙有限","嫌你麻烦，觉得你耽误他的安排","不但不照顾，还要求你照常伺候他的情绪和生活"]},
+{d:2,q:"你提了一个合理需求（比如多陪陪我、别当众开我玩笑），他会？",o:["听进去，能商量出双方都接受的做法","答应了，但执行起来打折扣","先否定你的需求，说你要求太多","把需求扭曲成你「控制他」，让你再也不敢提"]},
+{d:3,q:"花钱、买房、换工作这类大事，怎么决定？",o:["商量着来，你的意见有分量","他拿主意多，但会跟你交代","先斩后奏，你知道了也只能接受","你的钱和决定都要他批准，你基本没有话语权"]},
+{d:4,q:"他心情不好的时候，你的状态是？",o:["他会自己调节，不迁怒你","气氛有点低压，但不针对你","你要小心翼翼看脸色，生怕踩雷","他拿你出气，摔东西、吼人或整晚不说话惩罚你"]},
+{d:0,q:"你打扮得很好看出门，他的第一句话更像？",o:["夸你好看，还想给你拍照","没什么反应，或者夸得敷衍","「穿成这样给谁看」式调侃","贬低你的打扮，或者要求你换掉才出门"]},
+{d:1,q:"他难过、低落的时候，你陪他；轮到你低落时呢？",o:["互相的，他也会陪你熬过去","他陪得少一点，但不缺席","他明显不耐烦，你只能自己扛","你的情绪被当成负担，他还要你先哄好他"]},
+{d:2,q:"他承诺过的事没做到，你问起来，他会？",o:["承认没做到，给补救办法","找理由，但态度还算诚恳","说你记错了，他根本没承诺过","倒打一耙，说你逼太紧、不可理喻"]},
+{d:3,q:"你有自己的爱好、圈子、独处时间吗？",o:["有，他也支持你保留自己的生活","有，但他偶尔会吃醋","你的圈子在慢慢缩小，爱好也放下了不少","基本只剩他，你和朋友家人联系都要看他脸色"]},
+{d:4,q:"翻旧账这件事，在你们之间常见吗？",o:["很少，过去的事过去了","吵架时偶尔提一句","经常拿以前的事压你，让你理亏","你的任何错误都被存档，随时拿出来定罪"]},
+{d:0,q:"他夸你的频率和方式是？",o:["经常夸，而且夸得具体、真诚","偶尔夸一句","夸完总要带个「但是」","几乎不夸，夸你也是为了让你更听话地付出"]},
+{d:1,q:"你跟他分享日常小事（同事、好吃的、路上见闻），他？",o:["有来有回，聊得起来","听着，但回应比较敷衍","经常打断，转到他的话题上","明显嫌你烦，你后来都不想跟他分享了"]},
+{d:2,q:"你想认真谈一次关系里的问题，他的反应是？",o:["愿意谈，能听完你的话","谈，但容易跑题或拖延","拒绝沟通，说你没事找事","用威胁分手、砸东西、消失来让你闭嘴"]},
+{d:4,q:"和他在一起之后，你对自己的感觉是？",o:["更自信、更放松了","大体还好，偶尔自我怀疑","越来越不自信，总觉得是自己不够好","经常自责、害怕、讨好，整个人被掏空"]}
+];
+
+var BANDS = [
+ {max:24,name:"相处比较健康",desc:"红旗很少。他大体尊重你的感受和边界，吵架也能收场。这不代表关系完美，但没有典型的自恋型相处模式。继续保持有话直说，别把小摩擦攒成大问题。",advice:["把现在好用的沟通方式固定下来，比如吵完当天说开","偶尔也夸夸他具体的付出，好的相处是互相养出来的","如果之后出现让你不舒服的变化，及时提出来，别忍到爆发"]},
+ {max:49,name:"有点自我中心",desc:"他有些自我中心的小毛病，偶尔听不见你的感受，但还没到操控和贬低成习惯的程度。关键看你提出来之后，他愿不愿意改、改了能不能持续。",advice:["挑一两个最让你难受的具体行为，平静地跟他谈，说清你的感受和希望","观察他接下来的行动，而不是听他当场怎么承诺","保留自己的朋友、爱好和独处时间，别把生活全押在他身上"]},
+ {max:74,name:"自恋倾向偏高 · 红旗不少",desc:"贬低、共情缺失、让你自我怀疑这些信号出现得偏频繁，已经是比较典型的自恋型相处模式。注意：这不是诊断，但你的难受是真的，不用先证明他「有病」才有资格保护自己。",advice:["把让你难受的事简单记下来（时间、原话），帮自己分清事实和他的说法","设立明确边界并说清后果，比如再当众贬低你，你就离席；说到做到","和信任的朋友或家人聊聊你的处境，别一个人闷着自我怀疑；也可以考虑心理咨询"]},
+ {max:100,name:"红旗密集 · 先保护自己",desc:"多个维度都亮了红灯：贬低打压、操控、冷暴力或边界侵犯很密集。再次强调这不是医学诊断，但这种相处模式对人的消耗是实实在在的，你的感受值得被当真。",advice:["先照顾好自己的安全和情绪，重要证件、钱和联系人保持自己能掌控","找信任的人或专业人士聊聊（心理咨询、当地妇联/反家暴热线等），不要独自硬扛","如果出现威胁、跟踪、动手等情况，及时报警求助；去留的决定慢慢想，但别在被贬低中做决定"]}
+];
+
+var answers = new Array(QUESTIONS.length).fill(-1);
+var cur = 0;
+
+function $(id){return document.getElementById(id);}
+function show(id){["screen-home","screen-quiz","screen-result"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+$("btn-start").onclick = function(){
+  if($("code").value.trim() !== ACCESS_CODE){ $("code-err").textContent = "口令不对，检查一下自动发货消息里的口令。"; return; }
+  $("code-err").textContent = "";
+  cur = 0; renderQ(); show("screen-quiz");
+};
+
+function renderQ(){
+  var q = QUESTIONS[cur];
+  $("q-count").textContent = "第 " + (cur+1) + " / " + QUESTIONS.length + " 题";
+  $("prog-bar").style.width = (cur/QUESTIONS.length*100) + "%";
+  $("q-text").textContent = q.q;
+  $("btn-back").style.visibility = cur===0 ? "hidden" : "visible";
+  var box = $("q-opts"); box.innerHTML = "";
+  q.o.forEach(function(text,idx){
+    var b = document.createElement("button");
+    b.className = "opt"; b.textContent = text;
+    b.onclick = function(){
+      answers[cur] = idx;
+      if(cur < QUESTIONS.length-1){ cur++; renderQ(); }
+      else { finish(); }
+    };
+    box.appendChild(b);
+  });
+}
+$("btn-back").onclick = function(){ if(cur>0){ cur--; renderQ(); } };
+
+function compute(){
+  var dimRaw=[0,0,0,0,0], dimMax=[0,0,0,0,0], total=0;
+  QUESTIONS.forEach(function(q,i){
+    dimRaw[q.d]+=answers[i]; dimMax[q.d]+=3; total+=answers[i];
+  });
+  var dims = dimRaw.map(function(r,i){ return Math.round(r/dimMax[i]*100); });
+  var score = Math.round(total/(QUESTIONS.length*3)*100);
+  var band = BANDS.filter(function(b){return score<=b.max;})[0];
+  return {score:score,dims:dims,band:band};
+}
+
+var lastResult = null;
+function finish(){
+  lastResult = compute();
+  var r = lastResult;
+  $("r-score").textContent = r.score;
+  $("r-band").textContent = r.band.name;
+  $("r-desc").textContent = r.band.desc;
+  var box = $("r-dims"); box.innerHTML = "";
+  DIMS.forEach(function(d,i){
+    var div = document.createElement("div");
+    div.innerHTML = '<div class="dim-head"><span>'+d.name+'</span><b>'+r.dims[i]+'</b></div>'
+      + '<div class="bar"><i style="width:'+r.dims[i]+'%"></i></div>'
+      + '<div class="dim-note">'+d.note(r.dims[i])+'</div>';
+    box.appendChild(div);
+  });
+  var ol = $("r-advice"); ol.innerHTML = "";
+  r.band.advice.forEach(function(a){ var li=document.createElement("li"); li.textContent=a; ol.appendChild(li); });
+  $("poster").style.display = "none";
+  $("btn-poster").textContent = "生成结果海报";
+  show("screen-result");
+}
+$("btn-again").onclick = function(){ answers.fill(-1); cur=0; show("screen-home"); };
+
+function wrapText(ctx,text,x,y,maxW,lineH){
+  var line="",yy=y;
+  for(var i=0;i<text.length;i++){
+    var test=line+text[i];
+    if(ctx.measureText(test).width>maxW && line){ ctx.fillText(line,x,yy); line=text[i]; yy+=lineH; }
+    else line=test;
+  }
+  if(line) ctx.fillText(line,x,yy);
+  return yy;
+}
+
+$("btn-poster").onclick = function(){
+  var r = lastResult; if(!r) return;
+  var c = document.createElement("canvas"); c.width=1080; c.height=1440;
+  var x = c.getContext("2d");
+  x.fillStyle="#2e3444"; x.fillRect(0,0,1080,1440);
+  x.fillStyle="#f7f7f5"; roundRect(x,64,64,952,1312,36); x.fill();
+  x.fillStyle="#8a91a5"; x.font="26px sans-serif"; x.textAlign="center";
+  x.fillText("恋 爱 红 旗 自 查",540,150);
+  x.fillStyle="#39415a"; x.font="bold 190px 'Noto Serif CJK SC',serif";
+  x.fillText(String(r.score),540,380);
+  x.fillStyle="#8a91a5"; x.font="26px sans-serif";
+  x.fillText("红 旗 指 数 / 100",540,440);
+  x.fillStyle="#232838"; x.font="bold 54px 'Noto Serif CJK SC',serif";
+  x.fillText(r.band.name,540,545);
+  var y=640;
+  x.textAlign="left";
+  DIMS.forEach(function(d,i){
+    x.fillStyle="#333a4d"; x.font="600 32px sans-serif";
+    x.fillText(d.name,140,y);
+    x.textAlign="right"; x.fillStyle="#7d86a3"; x.fillText(String(r.dims[i]),940,y); x.textAlign="left";
+    x.fillStyle="#e3e6ec"; roundRect(x,140,y+18,800,16,8); x.fill();
+    x.fillStyle="#5d688a"; if(r.dims[i]>0){ roundRect(x,140,y+18,Math.max(16,800*r.dims[i]/100),16,8); x.fill(); }
+    y+=105;
+  });
+  x.fillStyle="#5b6376"; x.font="28px sans-serif"; x.textAlign="center";
+  wrapText(x,"趣味自查，仅供参考，不构成心理或医学诊断，不能替代专业评估。",540,1245,800,42);
+  x.fillStyle="#8a91a5"; x.font="24px sans-serif";
+  x.fillText("测测你这段关系红旗多不多",540,1345);
+  var img = $("poster");
+  img.src = c.toDataURL("image/png");
+  img.style.display = "block";
+  $("btn-poster").textContent = "长按上方海报保存";
+  img.scrollIntoView({behavior:"smooth"});
+};
+function roundRect(x,a,b,w,h,r){
+  x.beginPath();
+  x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r);
+  x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath();
+}
+</script>
+</body>
+</html>
