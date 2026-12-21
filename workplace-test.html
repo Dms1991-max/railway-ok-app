@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>职场红旗自查｜你领导是自恋型吗</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;background:#1e2b28;color:#1f2a27;min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+  .kicker{letter-spacing:.35em;font-size:11px;color:#9db4ac;text-transform:uppercase;text-align:center}
+  .card{background:#f7f8f6;border-radius:18px;padding:34px 26px;margin-top:22px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+  h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:32px;line-height:1.35;font-weight:700;color:#1f2a27}
+  h1 .thin{display:block;font-size:19px;font-weight:400;color:#5f6f6a;margin-top:10px;line-height:1.6}
+  .lead{margin-top:18px;font-size:15px;line-height:1.85;color:#3d4a46}
+  .meta{display:flex;gap:10px;margin-top:22px}
+  .meta span{flex:1;text-align:center;border:1px solid #d3dcd8;border-radius:999px;padding:9px 0;font-size:13px;color:#3d4a46;background:#fff}
+  .notice{margin-top:22px;background:#e9efec;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#50625c}
+  input[type=text]{width:100%;margin-top:24px;padding:15px 16px;font-size:16px;border:1.5px solid #c4d0cb;border-radius:12px;background:#fff;color:#1f2a27;outline:none;text-align:center;letter-spacing:.2em}
+  input[type=text]:focus{border-color:#2f5d50}
+  .btn{display:block;width:100%;margin-top:16px;padding:16px;font-size:16px;font-weight:600;border:none;border-radius:12px;background:#23473d;color:#eef4f1;cursor:pointer;letter-spacing:.12em}
+  .btn:active{background:#1a362e}
+  .btn.ghost{background:transparent;color:#50625c;border:1.5px solid #c4d0cb}
+  .err{margin-top:12px;text-align:center;font-size:13px;color:#a2544f;min-height:18px}
+  .progress{height:5px;background:#33463f;border-radius:99px;overflow:hidden;margin-top:26px}
+  .progress i{display:block;height:100%;background:#b9cdc5;border-radius:99px;transition:width .35s}
+  .qcount{margin-top:14px;font-size:12px;letter-spacing:.25em;color:#9db4ac;text-align:center}
+  .qtext{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:21px;line-height:1.65;font-weight:700}
+  .qhint{margin-top:10px;font-size:13px;color:#7d8f89;line-height:1.7}
+  .opts{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+  .opt{text-align:left;padding:16px 18px;font-size:15px;line-height:1.6;border:1.5px solid #d3dcd8;border-radius:14px;background:#fff;color:#2c3a36;cursor:pointer}
+  .opt:active{border-color:#2f5d50;background:#edf3f0}
+  .back{margin-top:20px;background:none;border:none;font-size:13px;color:#7d8f89;cursor:pointer;padding:6px 2px}
+  .score-num{font-family:"Noto Serif CJK SC",serif;font-size:76px;font-weight:700;line-height:1;color:#23473d}
+  .score-lab{font-size:12px;letter-spacing:.3em;color:#7d8f89;margin-top:8px}
+  .band{font-family:"Noto Serif CJK SC",serif;font-size:24px;font-weight:700;margin-top:20px;line-height:1.5}
+  .band-desc{margin-top:12px;font-size:14.5px;line-height:1.9;color:#3d4a46}
+  .dims{margin-top:26px;display:flex;flex-direction:column;gap:18px}
+  .dim-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#2c3a36}
+  .dim-head b{color:#2f5d50;font-weight:600}
+  .bar{height:8px;background:#dde5e1;border-radius:99px;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#5d8a7c,#2f5d50);border-radius:99px}
+  .dim-note{margin-top:7px;font-size:13px;line-height:1.75;color:#5f6f6a}
+  .advice{margin-top:28px;border-top:1px solid #dde5e1;padding-top:22px}
+  .advice h3{font-size:15px;letter-spacing:.15em;color:#23473d}
+  .advice li{margin:14px 0 0 20px;font-size:14.5px;line-height:1.85;color:#3d4a46}
+  #poster{width:100%;border-radius:14px;margin-top:24px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .foot{margin-top:26px;text-align:center;font-size:12px;line-height:1.9;color:#84998f}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Workplace Red-Flag Check</div>
+
+  <section id="screen-home" class="card">
+    <h1>职场红旗自查<span class="thin">你领导是自恋型吗？24道职场小题，数数这份工作里红旗有几面。</span></h1>
+    <p class="lead">想着你最头疼的那位领导或同事，凭平时观察到的真实相处作答。答完给你一个红旗指数和五个维度的拆解，帮你把「上班怎么这么内耗」落到具体行为上。</p>
+    <div class="meta"><span>24 题</span><span>5 个维度</span><span>约 3 分钟</span></div>
+    <div class="notice">先说清：这是趣味自查，测的是你观察到的职场相处行为，仅供参考，<b>不构成心理或医学诊断</b>，也不能替代专业评估。不要拿结果给任何人「确诊」，人格判断需要专业人士当面评估。</div>
+    <input type="text" id="code" placeholder="输入口令开始" autocomplete="off">
+    <button class="btn" id="btn-start">开始自查</button>
+    <div class="err" id="code-err"></div>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="progress"><i id="prog-bar" style="width:0%"></i></div>
+    <div class="qcount" id="q-count"></div>
+    <div class="card">
+      <div class="qtext" id="q-text"></div>
+      <div class="qhint">按最近几个月的真实情况选，选最接近的那一个。</div>
+      <div class="opts" id="q-opts"></div>
+      <button class="back" id="btn-back">← 上一题</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <div class="score-num" id="r-score">0</div>
+      <div class="score-lab">红 旗 指 数 / 100</div>
+      <div class="band" id="r-band"></div>
+      <p class="band-desc" id="r-desc"></p>
+      <div class="dims" id="r-dims"></div>
+      <div class="advice">
+        <h3>接下来可以做的三件事</h3>
+        <ol id="r-advice"></ol>
+      </div>
+      <div class="notice">提醒：本结果基于你的主观作答，是趣味自查、仅供参考，不构成心理或医学诊断，不能替代专业评估。如果长期被打压、失眠焦虑，先照顾好自己；涉及加班费、调岗降薪、辞退等权益问题，保留证据，必要时咨询劳动监察、工会或律师。</div>
+      <img id="poster" alt="结果海报">
+      <button class="btn" id="btn-poster">生成结果海报</button>
+      <button class="btn ghost" id="btn-again">重新测一次</button>
+    </div>
+    <div class="foot">职场红旗自查 · 趣味自查，仅供参考<br>不构成心理或医学诊断</div>
+  </section>
+</div>
+
+<script>
+var ACCESS_CODE = "工位清醒";
+
+var DIMS = [
+  {name:"贬低打压", note:function(s){return s<30?"他不太靠贬低下属立威，批评基本对事不对人。":s<60?"偶尔有当众下脸的时候，留意是情绪上头还是习惯。":"贬低和打压偏频繁，长期下来会磨掉你的职业自信。";}},
+  {name:"抢功甩锅", note:function(s){return s<30?"功劳黑锅分得还算清楚，你的付出基本被看见。":s<60?"功劳归属偶尔含糊，重要成果记得留痕、同步。":"抢功甩锅成模式，你的付出很难换来应有的回报。";}},
+  {name:"操控与自我怀疑", note:function(s){return s<30?"指令和标准相对稳定，你对自己的判断站得稳。":s<60?"标准偶尔飘移，建议把关键要求落到文字上确认。":"朝令夕改又让你怀疑自己，是很典型的消耗型管理。";}},
+  {name:"边界侵犯", note:function(s){return s<30?"下班时间和个人边界基本被尊重。":s<60?"边界偶尔被推着走，你说「不」时他不总是痛快。":"你的时间和私人生活被管得偏多，这不叫敬业，叫侵占。";}},
+  {name:"情绪惩罚", note:function(s){return s<30?"他情绪相对稳定，不拿脸色当管理工具。":s<60?"偶尔有冷处理或翻旧账，事后能不能谈开是关键。":"用冷暴力、翻旧账、摆脸色惩罚人，是很伤人的模式。";}}
+];
+
+var QUESTIONS = [
+{d:0,q:"开会时你汇报完，他的第一反应通常是？",o:["先肯定做得好的，再指出要改的","听完直接挑毛病，好的部分不提","当众阴阳怪气，拿你跟别人比","当众贬低甚至人身攻击，你下不来台"]},
+{d:1,q:"项目做成了，向上汇报时功劳怎么算？",o:["会点名你的贡献，功劳分得清","功劳主要归团队，你的名字偶尔被提","变成「我带着他们做的」，你成了背景板","直接把你的成果说成他的，你提都不敢提"]},
+{d:2,q:"他交代任务时，标准和要求清楚吗？",o:["目标、期限、标准都说清，中途少改","大方向有，细节要你自己猜","经常改口，昨天说A今天说B，还怪你没理解","故意含糊，怎么做都是错，错了就是你的问题"]},
+{d:3,q:"下班后和周末，他找你的频率是？",o:["基本不找，急事才联系且会道歉","偶尔发消息，不回也没事","经常下班派活，默认你随叫随到","半夜周末连环call，不秒回就摆脸色"]},
+{d:4,q:"你犯了个小错，他怎么处理？",o:["就事论事，帮你补救，下次注意","批评几句，过去了就过去了","冷处理几天，或者在会上反复点名","大发雷霆加翻旧账，之后很久都拿这事压你"]},
+{d:0,q:"你提出一个新想法，他通常怎么回应？",o:["认真听，行不行都给理由","听完说再想想，基本没下文","先否定：「这不行」「你不懂」","嘲笑你的想法，过阵子换个说法当成他的提出来"]},
+{d:1,q:"项目出问题了，责任怎么落？",o:["先解决问题，责任按实际分","他多少担一点，也会点你","锅主要甩给你，他置身事外","明明是他拍的板，最后全成了你的错"]},
+{d:2,q:"你明明记得他说过某句话，他却说没说过，这种事？",o:["很少，记错了谁认谁的","偶尔有，但对一下记录能说清","经常发生，让你开始怀疑自己记性","他坚决否认还反咬你理解能力有问题"]},
+{d:3,q:"请假、调休这件事，在他手里难不难？",o:["按流程走，批得痛快","要看时机，但基本能批","各种盘问、暗示你不敬业，批了也让你内疚","基本不批，或者批完回来给你穿小鞋"]},
+{d:4,q:"他心情不好的时候，办公室气氛是？",o:["他自己调节，不迁怒人","气氛有点低压，但不针对谁","大家都要看脸色，小心翼翼","他拿下属出气，吼人、摔文件或整天冷脸"]},
+{d:0,q:"他评价你的能力时，常用什么话？",o:["具体指出强项和短板，能听进去","夸得少，批评多，但还在事上","「你这水平」「换谁都比你强」挂嘴边","全盘否定你这个人，让你觉得自己一无是处"]},
+{d:1,q:"升职加薪、评优这类好事，他会替你争取吗？",o:["会，名额和机会先想到干活的人","看情况，争取力度有限","好事先紧着他的自己人，你靠边站","不但不争取，还压着你，怕你超过他"]},
+{d:2,q:"他画的饼（升职、奖金、转正）兑现过吗？",o:["说到做到，兑现不了会提前说明","兑现一部分，剩下的在路上","饼画了一轮又一轮，从没见过实物","用饼吊着你加班卖命，提兑现就翻脸"]},
+{d:3,q:"你的私人生活（恋爱、家庭、朋友圈），他过问吗？",o:["不过问，工作生活分得清","闲聊提一句，不深究","经常打听，还拿来评价你","管你的穿着、社交、朋友圈，越界还理直气壮"]},
+{d:4,q:"你没按他的意思做（比如拒绝了不合理的加班），后果是？",o:["商量着来，尊重你的安排","有点不高兴，但不记仇","摆脸色、说话带刺，让你自己改","冷暴力或加大工作量惩罚你，直到你服软"]},
+{d:0,q:"在客户或其他部门面前，他怎么介绍你？",o:["自然大方，会抬你的专业度","简单介绍，不夸也不损","当众挑你的毛病，拿你当反面例子","当众贬低你，你难堪了他还觉得是激励"]},
+{d:1,q:"你加班加点赶出来的成果，他看过之后？",o:["认可付出，该给的调休奖金有着落","说句辛苦了，也就这样","挑几个小毛病，付出全被抹掉","成果拿走邀功，还嫌你做得慢"]},
+{d:2,q:"你想跟他认真谈一次工作安排或你的困境，他？",o:["愿意谈，能听完并给出回应","谈，但容易跑题或拖延","拒绝沟通，说你想太多、太脆弱","用威胁绩效、调岗、辞退让你闭嘴"]},
+{d:3,q:"工作量和职责边界，在你这儿清楚吗？",o:["职责清楚，额外活会商量","偶尔多塞一点，还能接受","别人的活总往你这儿推，拒绝就被说不配合","什么杂活都归你，干不好还全是你的责任"]},
+{d:4,q:"翻旧账这件事，在他那儿常见吗？",o:["很少，过去的事过去了","吵起来偶尔提一句","经常拿以前的错压你，让你理亏","你的每个错误都被存档，随时拿出来定罪"]},
+{d:0,q:"他夸你的频率和方式是？",o:["经常夸，而且夸得具体","偶尔夸一句","夸完总要带个「但是」","几乎不夸，夸你也是为了让你多干活"]},
+{d:1,q:"团队里有人离职或被调走，原因通常是？",o:["正常流动，各有去处","压力大，有人扛不住","好几个人都是被他逼走的","离职的人走之前都被他折腾过，口碑很差"]},
+{d:2,q:"他对你的要求，和对他自己、他的自己人，一样吗？",o:["一视同仁，标准统一","大体一致，偶有偏心","明显双标，你做什么都更严苛","规则只用来管你，他和自己人随便违反"]},
+{d:4,q:"在这儿上班之后，你对自己的感觉是？",o:["有成长，越来越自信","大体还好，偶尔自我怀疑","越来越不自信，总觉得是自己能力不行","经常焦虑失眠、害怕上班，整个人被掏空"]}
+];
+
+var BANDS = [
+ {max:24,name:"相处比较健康",desc:"红旗很少。他大体对事不对人，功劳黑锅分得清，你的边界也基本被尊重。这不代表这份工作完美，但没有典型的打压型管理。把好用的沟通方式保持下去就行。",advice:["重要成果和约定继续留痕，习惯成自然","主动同步进展，让领导对你的工作有数","如果之后出现让你不舒服的变化，及时提出来，别攒着"]},
+ {max:49,name:"有点强势自我",desc:"他有些强势、自我中心的小毛病，偶尔听不见你的声音，但还没到打压操控成习惯的程度。关键看你提出来之后，他愿不愿意调整。",advice:["关键任务用文字确认目标和标准，减少扯皮空间","挑一两个最耗你的具体问题，平静地跟他谈你的需求","保留自己的节奏和生活，别把下班时间默认交出去"]},
+ {max:74,name:"自恋倾向偏高 · 红旗不少",desc:"贬低、抢功甩锅、让你自我怀疑这些信号偏频繁，已经是比较典型的打压型相处模式。注意：这不是诊断，但你的内耗是真的，不用先证明他「有病」才有资格保护自己。",advice:["把让你难受的事简单留痕（时间、原话、邮件截图），分清事实和他的说法","重要沟通尽量走文字，成果同步抄送相关人，别让功劳悄悄消失","和信任的同事朋友聊聊，也悄悄看看外面的机会，给自己留后路"]},
+ {max:100,name:"红旗密集 · 先保护自己",desc:"多个维度都亮了红灯：贬低打压、操控、冷暴力或边界侵犯很密集。再次强调这不是医学诊断，但这种工作环境对人的消耗是实实在在的，你的感受值得被当真。",advice:["先照顾好身体和情绪，重要证据（合同、工资条、聊天记录）自己留一份","涉及加班费、调岗降薪、辞退补偿的，咨询劳动监察、工会或律师再签字","认真规划去留：骑驴找马也好、止损离开也好，别在被贬低中否定自己"]}
+];
+
+var answers = new Array(QUESTIONS.length).fill(-1);
+var cur = 0;
+
+function $(id){return document.getElementById(id);}
+function show(id){["screen-home","screen-quiz","screen-result"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});window.scrollTo(0,0);}
+
+$("btn-start").onclick = function(){
+  if($("code").value.trim() !== ACCESS_CODE){ $("code-err").textContent = "口令不对，检查一下自动发货消息里的口令。"; return; }
+  $("code-err").textContent = "";
+  cur = 0; renderQ(); show("screen-quiz");
+};
+
+function renderQ(){
+  var q = QUESTIONS[cur];
+  $("q-count").textContent = "第 " + (cur+1) + " / " + QUESTIONS.length + " 题";
+  $("prog-bar").style.width = (cur/QUESTIONS.length*100) + "%";
+  $("q-text").textContent = q.q;
+  $("btn-back").style.visibility = cur===0 ? "hidden" : "visible";
+  var box = $("q-opts"); box.innerHTML = "";
+  q.o.forEach(function(text,idx){
+    var b = document.createElement("button");
+    b.className = "opt"; b.textContent = text;
+    b.onclick = function(){
+      answers[cur] = idx;
+      if(cur < QUESTIONS.length-1){ cur++; renderQ(); }
+      else { finish(); }
+    };
+    box.appendChild(b);
+  });
+}
+$("btn-back").onclick = function(){ if(cur>0){ cur--; renderQ(); } };
+
+function compute(){
+  var dimRaw=[0,0,0,0,0], dimMax=[0,0,0,0,0], total=0;
+  QUESTIONS.forEach(function(q,i){
+    dimRaw[q.d]+=answers[i]; dimMax[q.d]+=3; total+=answers[i];
+  });
+  var dims = dimRaw.map(function(r,i){ return Math.round(r/dimMax[i]*100); });
+  var score = Math.round(total/(QUESTIONS.length*3)*100);
+  var band = BANDS.filter(function(b){return score<=b.max;})[0];
+  return {score:score,dims:dims,band:band};
+}
+
+var lastResult = null;
+function finish(){
+  lastResult = compute();
+  var r = lastResult;
+  $("r-score").textContent = r.score;
+  $("r-band").textContent = r.band.name;
+  $("r-desc").textContent = r.band.desc;
+  var box = $("r-dims"); box.innerHTML = "";
+  DIMS.forEach(function(d,i){
+    var div = document.createElement("div");
+    div.innerHTML = '<div class="dim-head"><span>'+d.name+'</span><b>'+r.dims[i]+'</b></div>'
+      + '<div class="bar"><i style="width:'+r.dims[i]+'%"></i></div>'
+      + '<div class="dim-note">'+d.note(r.dims[i])+'</div>';
+    box.appendChild(div);
+  });
+  var ol = $("r-advice"); ol.innerHTML = "";
+  r.band.advice.forEach(function(a){ var li=document.createElement("li"); li.textContent=a; ol.appendChild(li); });
+  $("poster").style.display = "none";
+  $("btn-poster").textContent = "生成结果海报";
+  show("screen-result");
+}
+$("btn-again").onclick = function(){ answers.fill(-1); cur=0; show("screen-home"); };
+
+function wrapText(ctx,text,x,y,maxW,lineH){
+  var line="",yy=y;
+  for(var i=0;i<text.length;i++){
+    var test=line+text[i];
+    if(ctx.measureText(test).width>maxW && line){ ctx.fillText(line,x,yy); line=text[i]; yy+=lineH; }
+    else line=test;
+  }
+  if(line) ctx.fillText(line,x,yy);
+  return yy;
+}
+
+$("btn-poster").onclick = function(){
+  var r = lastResult; if(!r) return;
+  var c = document.createElement("canvas"); c.width=1080; c.height=1440;
+  var x = c.getContext("2d");
+  x.fillStyle="#1e2b28"; x.fillRect(0,0,1080,1440);
+  x.fillStyle="#f7f8f6"; roundRect(x,64,64,952,1312,36); x.fill();
+  x.fillStyle="#7d8f89"; x.font="26px sans-serif"; x.textAlign="center";
+  x.fillText("职 场 红 旗 自 查",540,150);
+  x.fillStyle="#23473d"; x.font="bold 190px 'Noto Serif CJK SC',serif";
+  x.fillText(String(r.score),540,380);
+  x.fillStyle="#7d8f89"; x.font="26px sans-serif";
+  x.fillText("红 旗 指 数 / 100",540,440);
+  x.fillStyle="#1f2a27"; x.font="bold 54px 'Noto Serif CJK SC',serif";
+  x.fillText(r.band.name,540,545);
+  var y=640;
+  x.textAlign="left";
+  DIMS.forEach(function(d,i){
+    x.fillStyle="#2c3a36"; x.font="600 32px sans-serif";
+    x.fillText(d.name,140,y);
+    x.textAlign="right"; x.fillStyle="#2f5d50"; x.fillText(String(r.dims[i]),940,y); x.textAlign="left";
+    x.fillStyle="#dde5e1"; roundRect(x,140,y+18,800,16,8); x.fill();
+    x.fillStyle="#2f5d50"; if(r.dims[i]>0){ roundRect(x,140,y+18,Math.max(16,800*r.dims[i]/100),16,8); x.fill(); }
+    y+=105;
+  });
+  x.fillStyle="#50625c"; x.font="28px sans-serif"; x.textAlign="center";
+  wrapText(x,"趣味自查，仅供参考，不构成心理或医学诊断，不能替代专业评估。",540,1245,800,42);
+  x.fillStyle="#7d8f89"; x.font="24px sans-serif";
+  x.fillText("测测你领导红旗有几面",540,1345);
+  var img = $("poster");
+  img.src = c.toDataURL("image/png");
+  img.style.display = "block";
+  $("btn-poster").textContent = "长按上方海报保存";
+  img.scrollIntoView({behavior:"smooth"});
+};
+function roundRect(x,a,b,w,h,r){
+  x.beginPath();
+  x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r);
+  x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath();
+}
+</script>
+</body>
+</html>

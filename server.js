@@ -7,6 +7,7 @@ const innerTestPage = fs.readFileSync(path.join(__dirname, 'inner-test.html'), '
 const animalTestPage = fs.readFileSync(path.join(__dirname, 'animal-test.html'), 'utf8');
 const npdTestPage = fs.readFileSync(path.join(__dirname, 'npd-test.html'), 'utf8');
 const crushTestPage = fs.readFileSync(path.join(__dirname, 'crush-test.html'), 'utf8');
+const workplaceTestPage = fs.readFileSync(path.join(__dirname, 'workplace-test.html'), 'utf8');
 
 const port = Number(process.env.PORT) || 8080;
 
@@ -237,6 +238,12 @@ const server = http.createServer((req, res) => {
   if (path === '/crush-test' || path === '/crush-test/') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(crushTestPage);
+    return;
+  }
+
+  if (path === '/workplace-test' || path === '/workplace-test/') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(workplaceTestPage);
     return;
   }
 
