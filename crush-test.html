@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>暗恋信号测试｜TA是不是也偷偷喜欢你</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#241b3d 0%,#3b2758 55%,#5a3468 100%);color:#33263f;min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+  .kicker{letter-spacing:.35em;font-size:11px;color:#cbb8e6;text-transform:uppercase;text-align:center}
+  .moon{text-align:center;font-size:34px;margin-top:14px}
+  .card{background:#fdf8fb;border-radius:18px;padding:34px 26px;margin-top:18px;box-shadow:0 18px 44px rgba(20,8,40,.35)}
+  h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:32px;line-height:1.35;font-weight:700;color:#3a2547}
+  h1 .thin{display:block;font-size:19px;font-weight:400;color:#7d688c;margin-top:10px;line-height:1.6}
+  .lead{margin-top:18px;font-size:15px;line-height:1.85;color:#57455f}
+  .meta{display:flex;gap:10px;margin-top:22px}
+  .meta span{flex:1;text-align:center;border:1px solid #e6d5e8;border-radius:999px;padding:9px 0;font-size:13px;color:#6b5578;background:#fff}
+  .notice{margin-top:22px;background:#f6ecf7;border-radius:12px;padding:14px 16px;font-size:12.5px;line-height:1.8;color:#7a6284}
+  input[type=text]{width:100%;margin-top:24px;padding:15px 16px;font-size:16px;border:1.5px solid #ddc8e2;border-radius:12px;background:#fff;color:#3a2547;outline:none;text-align:center;letter-spacing:.2em}
+  input[type=text]:focus{border-color:#b07cc0}
+  .btn{display:block;width:100%;margin-top:16px;padding:16px;font-size:16px;font-weight:600;border:none;border-radius:12px;background:linear-gradient(90deg,#8e5aa8,#c96f9a);color:#fff;cursor:pointer;letter-spacing:.12em}
+  .btn:active{opacity:.88}
+  .btn.ghost{background:transparent;color:#7a6284;border:1.5px solid #ddc8e2}
+  .err{margin-top:12px;text-align:center;font-size:13px;color:#b04a6a;min-height:18px}
+  .progress{height:5px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin-top:26px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#e8a7c3,#c96f9a);border-radius:99px;transition:width .35s}
+  .qcount{margin-top:14px;font-size:12px;letter-spacing:.25em;color:#cbb8e6;text-align:center}
+  .qtext{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:21px;line-height:1.65;font-weight:700;color:#3a2547}
+  .qhint{margin-top:10px;font-size:13px;color:#9a84a6;line-height:1.7}
+  .opts{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+  .opt{text-align:left;padding:16px 18px;font-size:15px;line-height:1.6;border:1.5px solid #e6d5e8;border-radius:14px;background:#fff;color:#4a3757;cursor:pointer}
+  .opt:active{border-color:#b07cc0;background:#faf0fa}
+  .back{margin-top:20px;background:none;border:none;font-size:13px;color:#9a84a6;cursor:pointer;padding:6px 2px}
+  .score-num{font-family:"Noto Serif CJK SC",serif;font-size:76px;font-weight:700;line-height:1;color:#8e5aa8}
+  .score-lab{font-size:12px;letter-spacing:.3em;color:#9a84a6;margin-top:8px}
+  .band{font-family:"Noto Serif CJK SC",serif;font-size:24px;font-weight:700;margin-top:20px;line-height:1.5;color:#3a2547}
+  .band-desc{margin-top:12px;font-size:14.5px;line-height:1.9;color:#57455f}
+  .dims{margin-top:26px;display:flex;flex-direction:column;gap:18px}
+  .dim-head{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#4a3757}
+  .dim-head b{color:#b07cc0;font-weight:600}
+  .bar{height:8px;background:#f0e2f2;border-radius:99px;margin-top:7px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#c99bd8,#c96f9a);border-radius:99px}
+  .dim-note{margin-top:7px;font-size:13px;line-height:1.75;color:#7a6284}
+  .advice{margin-top:28px;border-top:1px solid #efe0f0;padding-top:22px}
+  .advice h3{font-size:15px;letter-spacing:.15em;color:#8e5aa8}
+  .advice li{margin:14px 0 0 20px;font-size:14.5px;line-height:1.85;color:#57455f}
+  #poster{width:100%;border-radius:14px;margin-top:24px;display:none;box-shadow:0 10px 30px rgba(60,20,80,.25)}
+  .foot{margin-top:26px;text-align:center;font-size:12px;line-height:1.9;color:#bda6d4}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Crush Signal Check</div>
+  <div class="moon">🌙</div>
+
+  <section id="screen-home" class="card">
+    <h1>暗恋信号测试<span class="thin">TA是不是也偷偷喜欢你？20道相处小题，数数信号有几格。</span></h1>
+    <p class="lead">凭TA平时的真实表现作答，别替TA脑补，也别故意往坏了想。答完给你一个好感信号指数和五个维度的拆解，帮你分清：是真偏爱，还是你一个人在上头。</p>
+    <div class="meta"><span>20 题</span><span>5 个维度</span><span>约 2 分钟</span></div>
+    <div class="notice">先说清：这是趣味情感自查，测的是你观察到的行为信号，仅供参考，<b>结果不代表对方的真实想法</b>，也不能保证表白结果。喜欢一个人，最终还是要靠真实相处去确认。</div>
+    <input type="text" id="code" placeholder="输入口令开始" autocomplete="off">
+    <button class="btn" id="btn-start">开始测试</button>
+    <div class="err" id="code-err"></div>
+  </section>
+
+  <section id="screen-quiz" class="hidden">
+    <div class="progress"><i id="prog-bar" style="width:0%"></i></div>
+    <div class="qcount" id="q-count"></div>
+    <div class="card">
+      <div class="qtext" id="q-text"></div>
+      <div class="qhint">按最近几个月的真实相处选，选最接近的那一个。</div>
+      <div class="opts" id="q-opts"></div>
+      <button class="back" id="btn-back">← 上一题</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <div class="score-num" id="r-score">0</div>
+      <div class="score-lab">好 感 信 号 指 数 / 100</div>
+      <div class="band" id="r-band"></div>
+      <p class="band-desc" id="r-desc"></p>
+      <div class="dims" id="r-dims"></div>
+      <div class="advice">
+        <h3>接下来可以做的三件事</h3>
+        <ol id="r-advice"></ol>
+      </div>
+      <div class="notice">提醒：本结果基于你的主观作答，是趣味测试、仅供参考，不代表对方的真实想法，也不能保证表白成功。不管分数高低，都别纠缠、别试探操控，体面地表达、体面地接受答案，才是喜欢一个人最好的样子。</div>
+      <img id="poster" alt="结果海报">
+      <button class="btn" id="btn-poster">生成结果海报</button>
+      <button class="btn ghost" id="btn-again">重新测一次</button>
+    </div>
+    <div class="foot">暗恋信号测试 · 趣味测试，仅供参考<br>结果不代表对方真实想法</div>
+  </section>
+</div>
+
+<script>
+var ACCESS_CODE = "心动信号";
+
+var DIMS = [
+  {name:"主动靠近", note:function(s){return s<30?"TA很少主动找你，联系基本靠你推着走。":s<60?"TA偶尔主动，但节奏不稳，还看不出是习惯还是心动。":"TA主动找你已经成了习惯，这不是对普通朋友的频率。";}},
+  {name:"回应温度", note:function(s){return s<30?"TA的回复偏冷淡，你的热情经常落在空处。":s<60?"TA回应还算热络，但忽冷忽热，温度不够稳定。":"你说什么TA都接得住，还会把话题往深里聊。";}},
+  {name:"细节记忆", note:function(s){return s<30?"你说过的小事TA大多没往心里去。":s<60?"TA记得一些你的事，但还谈不上上心。":"你的喜好、随口一提的小事TA都记得，这是花了心思的。";}},
+  {name:"特殊对待", note:function(s){return s<30?"TA对你和对别人没什么区别，别把礼貌当偏爱。":s<60?"TA对你有一点不一样，但还不够明显。":"你在TA那里有明显的特殊待遇，旁人看得出来。";}},
+  {name:"未来感", note:function(s){return s<30?"TA的计划里基本没有你的位置。":s<60?"TA偶尔提到以后，但多是顺口一说。":"TA会自然地把你放进以后的计划里，这是很强的信号。";}}
+];
+
+/* d=维度序号，o=选项（分值0-3依次递增） */
+var QUESTIONS = [
+{d:0,q:"平时聊天，谁先开口找谁？",o:["基本都是我找TA，TA很少主动","我找得多，TA偶尔也会起个头","差不多一半一半","TA找我比我找TA还多，早上还会道早安"]},
+{d:1,q:"你发消息过去，TA一般怎么回？",o:["隔很久回，经常是「嗯」「哦」结束话题","会回，但聊几句就没下文了","回得挺快，还会顺着我的话往下聊","秒回，还会主动抛新话题，生怕聊断了"]},
+{d:2,q:"你随口提过的小事（爱吃的、不爱吃的、怕的东西），TA记得吗？",o:["基本不记得，说过等于没说","记得一两件大的，小的没印象","记得不少，偶尔还会主动提起","记得清清楚楚，还会默默避开你不喜欢的"]},
+{d:3,q:"一群人一起玩的时候，TA对你有什么不一样？",o:["和对别人完全一样，没区别","偶尔会多看我两眼，说不上来","会特意坐我旁边，话题总绕到我身上","明显偏向我，好吃的先给我，话也先接我的"]},
+{d:4,q:"TA聊起以后的打算（旅行、换工作、过节），会提到你吗？",o:["从来不会，他的计划里没有我","偶尔顺口带一句「到时候一起啊」","会认真问我想去哪、想怎么过","已经在具体规划了，时间地点都想好了"]},
+{d:0,q:"你们线下见面，通常是谁约的？",o:["我约的，还经常被推掉","我约为主，TA偶尔应约","谁想见谁就约，很自然","TA总找理由约我，路过都要见一面"]},
+{d:1,q:"你分享一件开心的事，TA什么反应？",o:["敷衍两句，话题就过去了","嘴上恭喜，但没什么情绪","真心替我高兴，还会追问细节","比我还兴奋，张罗着要庆祝"]},
+{d:2,q:"你的生日或者重要日子，TA有表示吗？",o:["没表示，可能压根不知道","一句生日快乐，没了","提前准备了小礼物，看得出花了心思","记得比我还清楚，惊喜安排得明明白白"]},
+{d:3,q:"朋友起哄你们俩的时候，TA怎么反应？",o:["立刻撇清，「别瞎说，我们就是朋友」","有点尴尬，笑笑不接话","不否认，还偷偷看我的反应","顺着起哄开玩笑，耳根都红了也不否认"]},
+{d:4,q:"TA有没有跟你聊过比较私人的事（家里、过去、脆弱的一面）？",o:["从来不聊，永远客客气气","聊过一点皮毛","会跟我说些不对外讲的事","把最脆弱的一面给我看，说「只跟你说过」"]},
+{d:0,q:"你几天没联系TA，TA会怎么样？",o:["毫无动静，好像没我这个人","朋友圈点个赞，算是冒泡","主动发消息问我最近在忙什么","坐不住了，找各种理由联系我"]},
+{d:1,q:"你难过或者生病的时候，TA怎么做？",o:["一句「多喝热水」，甚至没发现","安慰两句，就忙自己的去了","会陪我聊很久，还问要不要送药送吃的","直接出现，照顾得比我自己还细"]},
+{d:2,q:"你换了发型、穿了新衣服，TA能发现吗？",o:["从来没发现过","我提醒了TA才说好看","第一时间发现，还会夸具体哪里好看","连我剪了刘海这种小变化都看得出来"]},
+{d:3,q:"TA对别的异性，和对你的态度差别大吗？",o:["没差别，TA对谁都这样（或对谁都冷淡）","有一点点差别，不明显","对别人客气疏离，对我明显热络","只对我这样，朋友都说TA双标"]},
+{d:4,q:"你们有没有只属于两个人的小默契（暗号、梗、固定节目）？",o:["没有，相处很普通","有一两个共同话题","有不少只有我们懂的梗","默契多到朋友都插不进话"]},
+{d:0,q:"相处的时候，TA的身体距离怎么样？",o:["离得很远，刻意保持距离","正常社交距离","会不自觉靠近，肩膀偶尔碰到","总往我这边凑，走路都贴着我这边"]},
+{d:1,q:"深夜你睡不着发消息，TA会陪你聊吗？",o:["不回，第二天也当没看见","回一句「早点睡」就结束","陪我聊到困，还会哄我睡觉","聊到深夜也不嫌烦，说「你睡了我再睡」"]},
+{d:2,q:"你说过想去的地方、想吃的东西，后来怎么样了？",o:["TA转头就忘了","记得，但没下文","TA记下来了，说找时间带我去","已经悄悄安排好了，就等我点头"]},
+{d:3,q:"你有事需要帮忙，TA什么态度？",o:["能躲就躲，找借口推掉","看情况，不麻烦的才帮","二话不说就帮，还帮得很用心","我的事比TA自己的事还上心"]},
+{d:4,q:"如果你们一段时间见不到面，TA会？",o:["没什么感觉，各忙各的","偶尔发个消息问候","经常分享日常，像没分开一样","天天联系，还倒数见面的日子"]}
+];
+
+var BANDS = [
+  {max:24, name:"信号很弱 · 先别脑补", desc:"说句实话：目前看到的信号偏弱，TA对你的态度更像普通朋友，甚至有点疏离。这不代表你不好，只说明这份心动暂时是单向的。把精力收回来一点，你值得被明确地喜欢。", advice:["先停一停主动的频率，观察两周：你不找TA，TA会不会来找你，答案就出来了。","别用送礼物、随叫随到去换回应，那样只会让你越来越累，TA也不会因此心动。","把时间分给朋友和自己的事。如果还是放不下，体面地表达一次、接受答案，比暗恋一年更痛快。"]},
+  {max:49, name:"有点好感 · 还看不清", desc:"TA对你不是毫无感觉，但信号忽明忽暗，还分不清是好感、习惯，还是对谁都这样。这个阶段最怕自我攻略：一个眼神想三天。先别急着表白，把相处做实一点再看。", advice:["增加线下相处：约一次只有两个人的活动（吃饭、看展、散步），看TA答应得痛不痛快、见面状态热不热。","留意TA对别人是不是也这样。如果TA对谁都热络，那对你的好就要打个折。","给自己设个期限，比如一个月。信号没变强，就慢慢收心，别无限期等下去。"]},
+  {max:74, name:"明显偏爱 · 就差捅破", desc:"信号已经挺明显了：主动、记得你的事、对你特殊，这不是对普通朋友的样子。TA大概率对你有好感，只差一个合适的时机把话说开。你现在要做的不是再试探，而是给彼此一个机会。", advice:["创造一个自然的独处场景，氛围对了就轻轻捅破：「我好像有点喜欢你，你呢？」不用隆重，真诚就好。","表白前先确认TA是单身、没有暧昧对象，避免卷进复杂局面。","不管答案如何都体面接受。成了皆大欢喜，没成也别纠缠，偏爱过你的人不会想看你卑微。"]},
+  {max:100, name:"双向信号拉满 · 可以试探了", desc:"主动找你、记得你的小事、把你放进未来计划、朋友都看得出来——这已经不是错觉了，TA的心意藏都藏不住。剩下的就是谁先开口的问题，别让两个人都等到错过。", advice:["选个好日子直接表达吧，拖太久热情会凉，TA可能也在等你一句话。","可以先用一句半开玩笑的话探口风：「你对我这么好，我可要当真了。」看TA接不接。","在一起之后也别忘了：信号拉满是开始，之后靠的是好好相处，不是继续猜来猜去。"]}
+];
+
+var answers = new Array(QUESTIONS.length).fill(null);
+var cur = 0;
+
+function $(id){return document.getElementById(id);}
+function show(id){
+  ["screen-home","screen-quiz","screen-result"].forEach(function(s){$(s).classList.toggle("hidden", s!==id);});
+  window.scrollTo(0,0);
+}
+function renderQ(){
+  var q = QUESTIONS[cur];
+  $("q-count").textContent = "第 " + (cur+1) + " / " + QUESTIONS.length + " 题";
+  $("prog-bar").style.width = (cur/QUESTIONS.length*100) + "%";
+  $("q-text").textContent = q.q;
+  var box = $("q-opts"); box.innerHTML = "";
+  q.o.forEach(function(text, i){
+    var b = document.createElement("button");
+    b.className = "opt"; b.textContent = text;
+    b.onclick = function(){
+      answers[cur] = i;
+      if(cur < QUESTIONS.length-1){ cur++; renderQ(); }
+      else { finish(); }
+    };
+    box.appendChild(b);
+  });
+  $("btn-back").style.visibility = cur===0 ? "hidden" : "visible";
+}
+function finish(){
+  var dimSum=[0,0,0,0,0], dimCnt=[0,0,0,0,0], total=0;
+  QUESTIONS.forEach(function(q,i){
+    var v = answers[i]===null?0:answers[i];
+    dimSum[q.d]+=v; dimCnt[q.d]++; total+=v;
+  });
+  var score = Math.round(total/(QUESTIONS.length*3)*100);
+  var dimScores = dimSum.map(function(s,i){return Math.round(s/(dimCnt[i]*3)*100);});
+  var band = BANDS.filter(function(b){return score<=b.max;})[0] || BANDS[BANDS.length-1];
+  $("r-score").textContent = score;
+  $("r-band").textContent = band.name;
+  $("r-desc").textContent = band.desc;
+  var dimsBox = $("r-dims"); dimsBox.innerHTML="";
+  DIMS.forEach(function(d,i){
+    var div=document.createElement("div");
+    div.innerHTML = '<div class="dim-head"><span>'+d.name+'</span><b>'+dimScores[i]+'</b></div>'+
+      '<div class="bar"><i style="width:'+dimScores[i]+'%"></i></div>'+
+      '<div class="dim-note">'+d.note(dimScores[i])+'</div>';
+    dimsBox.appendChild(div);
+  });
+  var adv=$("r-advice"); adv.innerHTML="";
+  band.advice.forEach(function(a){var li=document.createElement("li");li.textContent=a;adv.appendChild(li);});
+  window._result={score:score,band:band,dimScores:dimScores};
+  $("poster").style.display="none";
+  show("screen-result");
+}
+function drawPoster(){
+  var r=window._result; if(!r) return;
+  var c=document.createElement("canvas"); c.width=1080; c.height=1440;
+  var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,0,1440);
+  g.addColorStop(0,"#241b3d"); g.addColorStop(.55,"#3b2758"); g.addColorStop(1,"#5a3468");
+  x.fillStyle=g; x.fillRect(0,0,1080,1440);
+  /* 星星 */
+  x.fillStyle="rgba(255,255,255,.8)";
+  var stars=[[120,140],[300,90],[520,160],[760,100],[940,180],[180,320],[900,360],[640,70],[420,240],[80,520],[990,560]];
+  stars.forEach(function(p,i){x.beginPath();x.arc(p[0],p[1],i%3===0?4:2.5,0,7);x.fill();});
+  /* 月亮 */
+  x.fillStyle="#f5d9a8"; x.beginPath(); x.arc(880,240,72,0,7); x.fill();
+  x.fillStyle="#2c2149"; x.beginPath(); x.arc(920,215,64,0,7); x.fill();
+  /* 白卡 */
+  x.fillStyle="#fdf8fb";
+  x.beginPath(); x.roundRect(70,330,940,940,36); x.fill();
+  x.textAlign="center";
+  x.fillStyle="#9a84a6"; x.font="30px sans-serif";
+  x.fillText("暗 恋 信 号 测 试",540,430);
+  x.fillStyle="#8e5aa8"; x.font="bold 190px serif";
+  x.fillText(r.score,540,640);
+  x.fillStyle="#9a84a6"; x.font="30px sans-serif";
+  x.fillText("好感信号指数 / 100",540,700);
+  x.fillStyle="#3a2547"; x.font="bold 52px serif";
+  x.fillText(r.band.name,540,790);
+  /* 维度条 */
+  var y=870;
+  x.textAlign="left";
+  DIMS.forEach(function(d,i){
+    x.fillStyle="#4a3757"; x.font="32px sans-serif";
+    x.fillText(d.name,150,y);
+    x.textAlign="right"; x.fillStyle="#b07cc0";
+    x.fillText(r.dimScores[i],930,y); x.textAlign="left";
+    x.fillStyle="#f0e2f2"; x.beginPath(); x.roundRect(150,y+18,780,16,8); x.fill();
+    x.fillStyle="#c96f9a"; x.beginPath(); x.roundRect(150,y+18,780*r.dimScores[i]/100,16,8); x.fill();
+    y+=78;
+  });
+  x.textAlign="center"; x.fillStyle="#bda6d4"; x.font="27px sans-serif";
+  x.fillText("趣味测试 · 仅供参考 · 结果不代表对方真实想法",540,1360);
+  var img=$("poster");
+  img.src=c.toDataURL("image/png");
+  img.style.display="block";
+  $("btn-poster").textContent="长按上方海报保存";
+}
+$("btn-start").onclick=function(){
+  if($("code").value.trim()!==ACCESS_CODE){$("code-err").textContent="口令不对，检查一下自动发货消息里的口令。";return;}
+  $("code-err").textContent="";
+  cur=0; show("screen-quiz"); renderQ();
+};
+$("btn-back").onclick=function(){ if(cur>0){cur--;renderQ();} };
+$("btn-poster").onclick=drawPoster;
+$("btn-again").onclick=function(){
+  answers=new Array(QUESTIONS.length).fill(null); cur=0;
+  show("screen-quiz"); renderQ();
+};
+</script>
+</body>
+</html>
